@@ -1,0 +1,3 @@
+# 融合模型（stylo_kit.torch_fusion）與對照實驗執行器（stylo_kit.experiment）、測試
+torch==2.15.0
+pytest==9.2.0

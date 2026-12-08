@@ -1,0 +1,18 @@
+# C 部分（文體分析）實際使用並驗證過的版本；Python 3.12.13（macOS arm64），不需要 GPU
+numpy==2.5.5
+pandas==3.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+scipy==1.18.1
+nltk==3.10.4
+# 執行 / 匯出 Notebook
+ipykernel==7.4.0
+jupyter_client==8.10.0
+nbformat==5.11.1
+nbconvert==7.17.2
+# 簡報生成（make_slides.py）
+python-pptx==1.0.2
+pymupdf==2.2
+pillow==13.0.0
+lxml==6.2.0

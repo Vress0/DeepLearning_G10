@@ -1,0 +1,104 @@
+{
+  "date_run": "2026-12-08 13:31:43 +0800",
+  "environment": {
+    "python": "3.12.13",
+    "cpu": "Apple M5",
+    "n_cpu": 10,
+    "memory_GB": 24.0,
+    "torch": "2.15.0",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "stylo_kit": "1.0.0",
+    "train_csv_md5": "61f581c1bdd4664d588a7c23c413ba0a"
+  },
+  "roberta_embedding_sha256": "29e6180d58ef29d90f9061029dfba6e4f290d0a513d3dda122e2a083fcc5f127",
+  "outer_cv": "CP2 GroupKFold(5, shuffle=True, random_state=42) by prompt_id",
+  "inner_cv": "GroupKFold(5, shuffle=True, random_state=42) inside each outer train; shared by both base models",
+  "S1": {
+    "features": "CP2 build_matrices E4 (word 1-2 + char 1-5 TF-IDF + stylo block 1/sqrt(d))",
+    "C_per_outer_fold": {
+      "0": 10.0,
+      "1": 10.0,
+      "2": 10.0,
+      "3": 1000.0,
+      "4": 100.0
+    },
+    "C_source": "CP2 E4 inner-CV selection on outer train; reused for inner OOF models"
+  },
+  "S2": {
+    "embedding": "frozen roberta-base mean pooling (C_transformer_fusion)",
+    "head": "FusionHead concat, stylo 122",
+    "training": {
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 64,
+      "max_epochs": 200,
+      "patience": 20,
+      "dropout": 0.1,
+      "stylo_hidden": 64,
+      "modality_dropout": 0.0,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "es_splits": 5,
+      "feature_set": "all",
+      "device": "cpu"
+    }
+  },
+  "S4": {
+    "w_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "selection": "max meta-train BA; ties -> closest to 0.5"
+  },
+  "S5": {
+    "features": "log(clip(p, 1e-7)) of S1 and S2 (36 dims) -> StandardScaler",
+    "classifier": "LogisticRegression(lbfgs, max_iter=5000)",
+    "C_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "C_selection": "GroupKFold(5, shuffle=True, random_state=42) on meta-train by prompt, BA"
+  },
+  "primary_comparison": "S1 -> S5",
+  "decision_rule": "prompt bootstrap 95% CI lower > 0 and >= 4/5 folds improved",
+  "bootstrap": {
+    "unit": "prompt_id",
+    "n_boot": 2000
+  },
+  "runtime_sec": {
+    "S1_base": 97.6,
+    "S2_base": 48.8,
+    "meta": 4.4,
+    "K5": 124.9
+  },
+  "train_csv_md5_before": "61f581c1bdd4664d588a7c23c413ba0a",
+  "train_csv_md5_after": "61f581c1bdd4664d588a7c23c413ba0a"
+}

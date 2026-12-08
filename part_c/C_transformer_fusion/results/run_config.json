@@ -1,0 +1,85 @@
+{
+  "date_run": "2026-12-08 13:03:03 +0800",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "cpu": "Apple M5",
+    "n_cpu": 10,
+    "memory_GB": 24.0,
+    "mps_available": true,
+    "cuda_available": false,
+    "torch": "2.15.0",
+    "transformers": "5.27.0",
+    "tokenizers": "0.23.3",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "stylo_kit": "1.0.0",
+    "encoder": "roberta-base",
+    "encoder_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "train_csv_md5": "61f581c1bdd4664d588a7c23c413ba0a"
+  },
+  "encoder": {
+    "name": "roberta-base",
+    "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "frozen": true,
+    "pooling": "attention-mask mean over last hidden layer (incl. <s>,</s>)",
+    "max_length": 512,
+    "dtype": "float32",
+    "device": "cpu",
+    "add_pooling_layer": false,
+    "embedding_dim": 768
+  },
+  "stylometric": {
+    "package": "stylo_kit 1.0.0",
+    "feature_version": "2.0.0",
+    "T1": "122 features (all) -> 119 dims",
+    "T2": "94 CP1 features (cp1) -> 91 dims",
+    "fit": "StyloFeaturizer fit on outer-train rows only, per fold"
+  },
+  "head_training": {
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "max_epochs": 200,
+    "patience": 20,
+    "dropout": 0.1,
+    "stylo_hidden": 64,
+    "modality_dropout": 0.0,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "es_splits": 5,
+    "feature_set": "all",
+    "device": "cpu"
+  },
+  "conditions": {
+    "T0_transformer": [
+      "none",
+      null
+    ],
+    "T1_transformer_stylo122": [
+      "concat",
+      "all"
+    ],
+    "T2_transformer_stylo94": [
+      "concat",
+      "cp1"
+    ]
+  },
+  "cv": "outer GroupKFold(5, shuffle=True, random_state=42) by prompt_id (identical to CP2 folds.csv); early stopping on first split of GroupKFold(5, shuffle=True, random_state=42) inside outer train",
+  "decision_rule": "reliable improvement iff prompt bootstrap 95% CI lower > 0 and >= 4/5 folds improved",
+  "bootstrap": {
+    "unit": "prompt_id",
+    "n_boot": 2000
+  },
+  "runtime_sec": {
+    "embedding": 57.8,
+    "stylo": 1.2,
+    "heads": 32.9
+  },
+  "train_csv_md5_before": "61f581c1bdd4664d588a7c23c413ba0a",
+  "train_csv_md5_after": "61f581c1bdd4664d588a7c23c413ba0a"
+}

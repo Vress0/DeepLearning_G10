@@ -1,0 +1,4 @@
+# C_kaggle_submission 本機驗證環境（.venv）；Python 3.12.13，macOS arm64（Apple M5），CPU
+# 與 ../C_transformer_fusion/requirements.txt 相同，另加 pyarrow（讀寫 parquet）
+-r ../C_transformer_fusion/requirements.txt
+pyarrow==26.0.1

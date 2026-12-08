@@ -1,0 +1,6 @@
+# 本機虛擬環境與 NLTK 模型（可由 README 步驟重建）
+.venv/
+nltk_data/
+# 由競賽資料衍生的逐篇特徵；請勿上傳到公開儲存庫
+results/document_features.csv
+.ipynb_checkpoints/

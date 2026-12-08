@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-08 12:24:18 +0800",
+  "checks": {
+    "A1_outer_folds": {
+      "pass": true,
+      "identical_to_cp2_folds_csv": true,
+      "prompts_in_multiple_folds": 0,
+      "train_val_prompt_overlap_per_fold": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "A2_inner_splits": {
+      "pass": true,
+      "n_inner_splits": 15,
+      "max_outer_val_rows_used": 0
+    },
+    "A3_fit_index_trace": {
+      "pass": true,
+      "n_build_calls": 12,
+      "seconds": 102.2
+    },
+    "A4_validation_perturbation": {
+      "pass": true,
+      "n_specs": 7,
+      "worst_diff": 0.0
+    },
+    "A5_label_permutation": {
+      "pass": true,
+      "chance": 0.0556,
+      "E3_permuted_labels_mean_BA": 0.0557,
+      "E4_permuted_labels_mean_BA": 0.051
+    },
+    "A6_stateless_features": {
+      "pass": true,
+      "max_abs_diff_single_vs_batch": 0.0,
+      "forbidden_tokens_in_source": []
+    },
+    "A7_data_level_duplicates": {
+      "pass": true,
+      "exact_duplicate_texts": 0,
+      "pairs_cos_ge_0_8_total": 0,
+      "pairs_cos_ge_0_8_cross_prompt": 0,
+      "max_cross_prompt_char5_cosine": 0.3209
+    },
+    "A8_static_fit_sites_listed": {
+      "pass": true,
+      "n_sites": 12
+    }
+  }
+}

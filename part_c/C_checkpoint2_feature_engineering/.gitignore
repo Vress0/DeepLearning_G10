@@ -1,0 +1,9 @@
+# 本機虛擬環境與 NLTK 模型（可由 README 步驟重建）
+.venv/
+nltk_data/
+__pycache__/
+.ipynb_checkpoints/
+# 由競賽資料衍生的逐篇資料（含 id 與標籤）；請勿上傳到公開儲存庫
+results/document_features_cp2.csv
+results/oof_predictions.csv
+results/folds.csv

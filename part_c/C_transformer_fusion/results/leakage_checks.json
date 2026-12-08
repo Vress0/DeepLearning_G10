@@ -1,0 +1,13 @@
+{
+  "L1_folds_identical_to_cp2": true,
+  "L2_featurizer_train_only_and_disjoint_splits": true,
+  "L3_encoder_frozen": true,
+  "L4_validation_perturbation_invariant": true,
+  "L5_permuted_label_BA": {
+    "T0_transformer": 0.0558,
+    "T1_transformer_stylo122": 0.0475
+  },
+  "L6_truncated_docs": 0,
+  "test_csv_used": false,
+  "seconds_L5": 11.4
+}

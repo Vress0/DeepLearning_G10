@@ -1,0 +1,5 @@
+# C_stacking_ensemble 與 ../C_transformer_fusion 共用同一個虛擬環境（../C_transformer_fusion/.venv）
+# Python 3.12.13，macOS arm64（Apple M5），CPU 執行
+# 另需同層的 ../C_integration_kit（stylo_kit 1.0.0）、../C_checkpoint2_feature_engineering（唯讀匯入）、
+# ../C_transformer_fusion/embeddings 與 plots.py（唯讀）
+-r ../C_transformer_fusion/requirements.txt

@@ -1,0 +1,16 @@
+﻿feature_1,feature_2,spearman_rho
+p_question,question_sent_share,0.994
+ttr,hapax_ratio,0.983
+p_period,sent_len_mean,-0.975
+p_emdash,p_emdash_tight,0.948
+sent_len_std,sent_len_cv,0.898
+n_sentences,n_words,0.896
+ttr,n_words,-0.828
+sent_len_max,long_sent_share,0.817
+sent_len_mean,sent_len_max,0.815
+p_period,sent_len_max,-0.802
+hapax_ratio,n_words,-0.793
+ttr,mattr50,0.762
+ttr,n_sentences,-0.753
+hapax_ratio,mattr50,0.74
+hapax_ratio,n_sentences,-0.725

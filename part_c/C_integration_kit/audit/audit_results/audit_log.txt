@@ -1,0 +1,12 @@
+[PASS] A1_outer_folds: identical_to_cp2_folds_csv=True; prompts_in_multiple_folds=0
+[PASS] A2_inner_splits: n_inner_splits=15; max_outer_val_rows_used=0
+[PASS] A3_fit_index_trace: n_build_calls=12; seconds=102.2
+[PASS] A4_validation_perturbation: n_specs=7; worst_diff=0.0
+   E3_permuted_labels: BA = 0.0557 ± 0.0094（6 秒）
+   E4_permuted_labels: BA = 0.0510 ± 0.0052（122 秒）
+[PASS] A5_label_permutation: chance=0.0556; E3_permuted_labels_mean_BA=0.0557; E4_permuted_labels_mean_BA=0.051
+[PASS] A6_stateless_features: max_abs_diff_single_vs_batch=0.0
+[PASS] A7_data_level_duplicates: exact_duplicate_texts=0; pairs_cos_ge_0_8_total=0; pairs_cos_ge_0_8_cross_prompt=0; max_cross_prompt_char5_cosine=0.3209
+[PASS] A8_static_fit_sites_listed: n_sites=12
+
+全部檢查： PASS

@@ -1,0 +1,123 @@
+﻿feature,group,group_zh,source,type,nonzero_doc_share,n_unique,constant_in_train
+n_words,length,長度,CP1,numeric,1.0,229,False
+log_n_words,length,長度,CP2 新增,numeric,1.0,229,False
+n_chars,length,長度,CP2 新增,numeric,1.0,1105,False
+n_chars_no_space,length,長度,CP2 新增,numeric,1.0,1018,False
+n_sentences,length,長度,CP1,numeric,1.0,14,False
+chars_per_sentence,length,長度,CP2 新增,numeric,1.0,1437,False
+single_sentence_doc,length,長度,CP2 新增,binary,0.0156,2,False
+p_comma,punctuation_rate,標點頻率,CP1,numeric,0.9993,996,False
+p_period,punctuation_rate,標點頻率,CP1,numeric,0.9996,549,False
+p_colon,punctuation_rate,標點頻率,CP1,numeric,0.5213,323,False
+p_semicolon,punctuation_rate,標點頻率,CP1,numeric,0.3868,303,False
+p_paren,punctuation_rate,標點頻率,CP1,numeric,0.0093,26,False
+p_question,punctuation_rate,標點頻率,CP1,numeric,0.0311,69,False
+p_exclam,punctuation_rate,標點頻率,CP1,numeric,0.003,9,False
+p_hyphen,punctuation_rate,標點頻率,CP1,numeric,0.3538,381,False
+p_endash,punctuation_rate,標點頻率,CP1,numeric,0.0041,12,False
+comma_and_rate,punctuation_rate,標點頻率,CP2 新增,numeric,0.6654,508,False
+colon_lower_rate,punctuation_rate,標點頻率,CP2 新增,numeric,0.515,320,False
+has_semicolon,punctuation_rate,標點頻率,CP2 新增,binary,0.3868,2,False
+has_colon,punctuation_rate,標點頻率,CP2 新增,binary,0.5213,2,False
+p_dq_straight,unicode_glyph,Unicode 字形,CP1,numeric,0.0404,97,False
+p_dq_curly,unicode_glyph,Unicode 字形,CP1,numeric,0.0345,76,False
+p_sq_straight,unicode_glyph,Unicode 字形,CP1,numeric,0.3094,358,False
+p_sq_curly,unicode_glyph,Unicode 字形,CP1,numeric,0.2101,266,False
+p_emdash,unicode_glyph,Unicode 字形,CP1,numeric,0.3898,345,False
+p_emdash_spaced,unicode_glyph,Unicode 字形,CP1,numeric,0.0319,76,False
+p_emdash_tight,unicode_glyph,Unicode 字形,CP1,numeric,0.3579,328,False
+style_apostrophe,unicode_glyph,Unicode 字形,CP1,"nominal(0-3, one-hot)",0.5143,4,False
+style_dquote,unicode_glyph,Unicode 字形,CP1,"nominal(0-3, one-hot)",0.0748,3,False
+style_emdash,unicode_glyph,Unicode 字形,CP1,"nominal(0-3, one-hot)",0.3898,3,False
+has_emdash,unicode_glyph,Unicode 字形,CP2 新增,binary,0.3898,2,False
+has_emdash_spaced,unicode_glyph,Unicode 字形,CP2 新增,binary,0.0319,2,False
+has_sq_straight,unicode_glyph,Unicode 字形,CP2 新增,binary,0.3094,2,False
+has_sq_curly,unicode_glyph,Unicode 字形,CP2 新增,binary,0.2101,2,False
+has_dq_straight,unicode_glyph,Unicode 字形,CP2 新增,binary,0.0404,2,False
+has_dq_curly,unicode_glyph,Unicode 字形,CP2 新增,binary,0.0345,2,False
+avg_word_len,lexical,詞彙多樣性／構詞,CP1,numeric,1.0,2246,False
+word_len_std,lexical,詞彙多樣性／構詞,CP2 新增,numeric,1.0,2693,False
+short_word_share,lexical,詞彙多樣性／構詞,CP2 新增,numeric,1.0,1409,False
+long_word_share,lexical,詞彙多樣性／構詞,CP2 新增,numeric,1.0,1481,False
+ttr,lexical,詞彙多樣性／構詞,CP1,numeric,1.0,1361,False
+hapax_ratio,lexical,詞彙多樣性／構詞,CP1,numeric,1.0,1528,False
+mattr50,lexical,詞彙多樣性／構詞,CP1,numeric,1.0,2213,False
+mattr_fallback,lexical,詞彙多樣性／構詞,CP1,binary,0.1078,2,False
+function_word_share,lexical,詞彙多樣性／構詞,CP1,numeric,1.0,1224,False
+connective_rate,lexical,詞彙多樣性／構詞,CP1,numeric,0.6276,452,False
+contraction_rate,lexical,詞彙多樣性／構詞,CP2 新增,numeric,0.5009,413,False
+hyphen_compound_rate,lexical,詞彙多樣性／構詞,CP2 新增,numeric,0.3479,369,False
+capitalized_word_share,lexical,詞彙多樣性／構詞,CP2 新增,numeric,1.0,757,False
+non_ascii_letter_rate,lexical,詞彙多樣性／構詞,CP2 新增,numeric,0.0441,98,False
+fw_the,function_words,功能詞,CP1,numeric,0.9604,913,False
+fw_a,function_words,功能詞,CP1,numeric,0.897,779,False
+fw_an,function_words,功能詞,CP1,numeric,0.4113,381,False
+fw_of,function_words,功能詞,CP1,numeric,0.8162,704,False
+fw_in,function_words,功能詞,CP1,numeric,0.6758,516,False
+fw_to,function_words,功能詞,CP1,numeric,0.6895,555,False
+fw_for,function_words,功能詞,CP1,numeric,0.3349,318,False
+fw_with,function_words,功能詞,CP1,numeric,0.3946,343,False
+fw_on,function_words,功能詞,CP1,numeric,0.2723,289,False
+fw_by,function_words,功能詞,CP1,numeric,0.4142,343,False
+fw_from,function_words,功能詞,CP1,numeric,0.4268,335,False
+fw_as,function_words,功能詞,CP1,numeric,0.4431,381,False
+fw_into,function_words,功能詞,CP1,numeric,0.5669,422,False
+fw_and,function_words,功能詞,CP1,numeric,0.8911,686,False
+fw_but,function_words,功能詞,CP1,numeric,0.4183,319,False
+fw_or,function_words,功能詞,CP1,numeric,0.2731,291,False
+fw_yet,function_words,功能詞,CP1,numeric,0.292,231,False
+fw_so,function_words,功能詞,CP1,numeric,0.1541,207,False
+fw_nor,function_words,功能詞,CP1,numeric,0.0304,69,False
+fw_that,function_words,功能詞,CP1,numeric,0.6306,506,False
+fw_which,function_words,功能詞,CP1,numeric,0.1045,169,False
+fw_while,function_words,功能詞,CP1,numeric,0.2275,218,False
+fw_although,function_words,功能詞,CP1,numeric,0.0059,16,False
+fw_because,function_words,功能詞,CP1,numeric,0.1597,215,False
+fw_when,function_words,功能詞,CP1,numeric,0.2319,246,False
+fw_if,function_words,功能詞,CP1,numeric,0.1467,229,False
+fw_it,function_words,功能詞,CP1,numeric,0.4931,435,False
+fw_this,function_words,功能詞,CP1,numeric,0.402,315,False
+fw_these,function_words,功能詞,CP1,numeric,0.1604,200,False
+fw_its,function_words,功能詞,CP1,numeric,0.4276,376,False
+fw_we,function_words,功能詞,CP1,numeric,0.2041,301,False
+fw_our,function_words,功能詞,CP1,numeric,0.1882,277,False
+fw_you,function_words,功能詞,CP1,numeric,0.1312,239,False
+fw_i,function_words,功能詞,CP1,numeric,0.0574,126,False
+fw_they,function_words,功能詞,CP1,numeric,0.1849,254,False
+fw_not,function_words,功能詞,CP1,numeric,0.442,363,False
+fw_however,function_words,功能詞,CP1,numeric,0.0222,50,False
+fw_thus,function_words,功能詞,CP1,numeric,0.0504,102,False
+fw_therefore,function_words,功能詞,CP1,numeric,0.0437,93,False
+fw_moreover,function_words,功能詞,CP1,numeric,0.0011,4,False
+fw_instead,function_words,功能詞,CP1,numeric,0.0441,96,False
+fw_rather,function_words,功能詞,CP1,numeric,0.0785,140,False
+fw_indeed,function_words,功能詞,CP1,numeric,0.0,1,True
+fw_even,function_words,功能詞,CP1,numeric,0.1115,165,False
+sent_len_mean,sentence,句型,CP1,numeric,1.0,555,False
+sent_len_std,sentence,句型,CP1,numeric,0.9811,1561,False
+sent_len_cv,sentence,句型,CP1,numeric,0.9811,2372,False
+sent_len_max,sentence,句型,CP1,numeric,1.0,75,False
+short_sent_share,sentence,句型,CP1,numeric,0.1945,26,False
+long_sent_share,sentence,句型,CP1,numeric,0.3405,30,False
+question_sent_share,sentence,句型,CP1,numeric,0.0308,13,False
+conj_start_share,sentence,句型,CP1,numeric,0.1704,19,False
+comma_per_sentence,sentence,句型,CP2 新增,numeric,0.9993,143,False
+exclam_sent_share,sentence,句型,CP2 新增,numeric,0.003,8,False
+semicolon_sent_share,sentence,句型,CP2 新增,numeric,0.3868,24,False
+colon_sent_share,sentence,句型,CP2 新增,numeric,0.5213,31,False
+emdash_sent_share,sentence,句型,CP2 新增,numeric,0.3898,26,False
+quote_end_sent_share,sentence,句型,CP2 新增,numeric,0.0182,14,False
+n_paragraphs,format_typography,排版／其他,CP1,numeric,1.0,1,True
+newline_per_100w,format_typography,排版／其他,CP1,numeric,0.0,1,True
+md_bold,format_typography,排版／其他,CP1,numeric,0.0,1,True
+md_italic,format_typography,排版／其他,CP1,numeric,0.0056,4,False
+md_heading,format_typography,排版／其他,CP1,numeric,0.0,1,True
+md_ul,format_typography,排版／其他,CP1,numeric,0.0,1,True
+md_ol,format_typography,排版／其他,CP1,numeric,0.0,1,True
+md_code_fence,format_typography,排版／其他,CP1,numeric,0.0,1,True
+md_inline_code,format_typography,排版／其他,CP1,numeric,0.0,1,True
+blank_lines,format_typography,排版／其他,CP1,numeric,0.0,1,True
+latex_inline,format_typography,排版／其他,CP1,numeric,0.0019,6,False
+unicode_math,format_typography,排版／其他,CP1,numeric,0.0063,4,False
+digit_per_100w,format_typography,排版／其他,CP1,numeric,0.0989,188,False
+capital_ratio,format_typography,排版／其他,CP1,numeric,1.0,1631,False

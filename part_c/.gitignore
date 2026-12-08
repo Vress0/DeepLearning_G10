@@ -1,0 +1,12 @@
+# 比賽原始資料不放進版本控制：請自行從 Kaggle 下載到 part_c/name-that-llm/
+name-that-llm/
+# 本機環境與暫存
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store
+# 超過 GitHub 單檔 100 MB 上限：roberta-base 權重與 Kaggle Dataset 壓縮檔
+*.zip
+*.safetensors

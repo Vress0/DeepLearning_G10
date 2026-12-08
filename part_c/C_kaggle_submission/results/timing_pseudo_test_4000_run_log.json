@@ -1,0 +1,118 @@
+{
+ "model": "S3 equal-weight soft voting (0.5*S1 + 0.5*S2)",
+ "pipeline_version": "1.0.0",
+ "environment": {
+  "python": "3.12.13",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "n_cpu": 10,
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.1",
+  "torch": "2.15.0",
+  "transformers": "5.27.0",
+  "nltk": "3.10.4",
+  "joblib": "1.6.0",
+  "torch_threads": 4,
+  "cuda_available": false
+ },
+ "n_train": 2699,
+ "n_test": 4000,
+ "S1": {
+  "C": 10.0,
+  "inner_cv_ba": {
+   "0.001": 0.2748450491307634,
+   "0.01": 0.27595616024187447,
+   "0.1": 0.3159712773998488,
+   "1.0": 0.3563265306122449,
+   "10.0": 0.36300831443688586,
+   "100.0": 0.36153439153439154,
+   "1000.0": 0.3556009070294784
+  },
+  "n_features": 179859,
+  "n_word": 50352,
+  "n_char": 129388,
+  "n_stylo": 119,
+  "lr_iterations": 64
+ },
+ "S2": {
+  "stylo_dims": 119,
+  "n_fit": 2159,
+  "n_es": 540,
+  "best_epochs": [
+   36,
+   19,
+   23
+  ],
+  "es_ba": [
+   0.3925925925925926,
+   0.412962962962963,
+   0.4277777777777778
+  ],
+  "encoder_fingerprint": "5992506bf467fea467ca562442b50f3e4cdd416df87c8bb09dc1fd1d0ee0a311",
+  "roberta_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b"
+ },
+ "agreement": {
+  "S1_vs_S2": 0.71775,
+  "S3_vs_S1": 0.997,
+  "S3_vs_S2": 0.72075
+ },
+ "pred_distribution": {
+  "gpt-5.5": 263,
+  "gemini-3.6-flash": 235,
+  "glm-5.3-flash": 231,
+  "claude-opus-4-8": 229,
+  "claude-sonnet-5": 226,
+  "claude-opus-4-6": 226,
+  "gemini-3.1-pro-preview": 222,
+  "gpt-6-astra": 220,
+  "kimi-k3": 220,
+  "gemini-3.7-flash": 218,
+  "gpt-5.6-sol": 217,
+  "claude-fable-5": 217,
+  "qwen3.8-max": 216,
+  "gemini-3.8-flash": 215,
+  "claude-opus-5": 214,
+  "gpt-5.6-terra": 213,
+  "glm-5.3": 211,
+  "gpt-5.6-luna": 207
+ },
+ "checks": {
+  "test_has_no_label_column": true,
+  "ids_unique": true,
+  "train_test_id_overlap": 0,
+  "test_texts_identical_to_train_texts": 4000,
+  "test_docs_feature_fallback": 0,
+  "encoder_frozen_fingerprint_unchanged": true,
+  "encoder_fingerprint_matches_cv_run": true,
+  "docs_multi_window_train": 0,
+  "docs_multi_window_test": 0,
+  "L1_fit_rows_equal_train_only": true,
+  "L2_S1_invariant_to_test_texts": true,
+  "L3_row_independence_max_abs_diff": 2.980232238769531e-07,
+  "L3_row_independence_same_label_share": 1.0,
+  "L4_features_from_text_only": true,
+  "L5_network_attempts": 0
+ },
+ "format": {
+  "columns_exact": true,
+  "n_rows_equal_test": true,
+  "ids_unique": true,
+  "ids_equal_test": true,
+  "no_nulls": true,
+  "labels_valid": true,
+  "is_parquet": true,
+  "columns_match_sample": true,
+  "ids_match_sample": "sample 筆數不同（僅示範列）"
+ },
+ "seconds": {
+  "stylo": 2.3,
+  "S1_select_C": 45.0,
+  "S1_fit": 17.9,
+  "embed_train": 56.7,
+  "embed_test": 80.7,
+  "S2_heads": 2.6,
+  "checks": 24.4,
+  "total": 232.3
+ },
+ "peak_rss_gb": 2.7
+}

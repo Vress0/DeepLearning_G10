@@ -1,0 +1,8 @@
+spec,train_shape,max_abs_diff_train_matrix,stylo_selected_cols_identical
+word,"(2159, 41346)",0.0,True
+char,"(2159, 117771)",0.0,True
+char_norm,"(2159, 116859)",0.0,True
+stylo_all,"(2159, 119)",0.0,True
+fused_all,"(2159, 159236)",0.0,True
+fused_mi,"(2159, 159186)",0.0,True
+fused_eta,"(2159, 159132)",0.0,True
