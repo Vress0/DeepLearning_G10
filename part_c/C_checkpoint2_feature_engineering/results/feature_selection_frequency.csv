@@ -1,0 +1,123 @@
+﻿,E5a_MI,E5b_eta,group_zh
+p_sq_straight,5,5,Unicode 字形
+p_sq_curly,5,5,Unicode 字形
+p_emdash,5,5,Unicode 字形
+p_emdash_spaced,5,5,Unicode 字形
+p_emdash_tight,5,5,Unicode 字形
+style_apostrophe,5,5,Unicode 字形
+style_emdash,5,5,Unicode 字形
+has_emdash,5,5,Unicode 字形
+has_emdash_spaced,5,5,Unicode 字形
+has_sq_straight,5,5,Unicode 字形
+has_sq_curly,5,5,Unicode 字形
+emdash_sent_share,5,5,句型
+fw_an,5,1,功能詞
+chars_per_sentence,5,0,長度
+p_comma,5,0,標點頻率
+p_period,5,0,標點頻率
+p_colon,5,0,標點頻率
+p_semicolon,5,0,標點頻率
+p_hyphen,5,0,標點頻率
+comma_and_rate,5,0,標點頻率
+colon_lower_rate,5,0,標點頻率
+has_semicolon,5,0,標點頻率
+has_colon,5,0,標點頻率
+p_dq_curly,5,0,Unicode 字形
+style_dquote,5,0,Unicode 字形
+has_dq_straight,5,0,Unicode 字形
+has_dq_curly,5,0,Unicode 字形
+avg_word_len,5,0,詞彙多樣性／構詞
+long_word_share,5,0,詞彙多樣性／構詞
+hyphen_compound_rate,5,0,詞彙多樣性／構詞
+fw_of,5,0,功能詞
+fw_this,5,0,功能詞
+sent_len_mean,5,0,句型
+sent_len_std,5,0,句型
+short_sent_share,5,0,句型
+long_sent_share,5,0,句型
+comma_per_sentence,5,0,句型
+semicolon_sent_share,5,0,句型
+colon_sent_share,5,0,句型
+word_len_std,4,0,詞彙多樣性／構詞
+hapax_ratio,4,0,詞彙多樣性／構詞
+contraction_rate,4,0,詞彙多樣性／構詞
+fw_in,4,0,功能詞
+fw_and,4,0,功能詞
+sent_len_cv,4,0,句型
+sent_len_max,4,0,句型
+capital_ratio,4,0,排版／其他
+n_sentences,3,0,長度
+mattr50,3,0,詞彙多樣性／構詞
+fw_a,3,0,功能詞
+fw_for,3,0,功能詞
+fw_while,3,0,功能詞
+fw_it,3,0,功能詞
+n_chars_no_space,2,0,長度
+p_dq_straight,2,0,Unicode 字形
+function_word_share,2,0,詞彙多樣性／構詞
+capitalized_word_share,2,0,詞彙多樣性／構詞
+fw_with,2,0,功能詞
+fw_but,2,0,功能詞
+fw_or,2,0,功能詞
+fw_so,2,0,功能詞
+fw_if,2,0,功能詞
+fw_these,2,0,功能詞
+fw_not,2,0,功能詞
+fw_even,2,0,功能詞
+conj_start_share,2,0,句型
+md_italic,2,0,排版／其他
+n_words,1,0,長度
+log_n_words,1,0,長度
+n_chars,1,0,長度
+single_sentence_doc,1,0,長度
+p_paren,1,0,標點頻率
+short_word_share,1,0,詞彙多樣性／構詞
+ttr,1,0,詞彙多樣性／構詞
+mattr_fallback,1,0,詞彙多樣性／構詞
+fw_on,1,0,功能詞
+fw_from,1,0,功能詞
+fw_yet,1,0,功能詞
+fw_nor,1,0,功能詞
+fw_that,1,0,功能詞
+fw_which,1,0,功能詞
+fw_its,1,0,功能詞
+fw_you,1,0,功能詞
+fw_however,1,0,功能詞
+fw_thus,1,0,功能詞
+fw_therefore,1,0,功能詞
+fw_instead,1,0,功能詞
+fw_rather,1,0,功能詞
+exclam_sent_share,1,0,句型
+latex_inline,1,0,排版／其他
+digit_per_100w,1,0,排版／其他
+p_question,0,0,標點頻率
+p_exclam,0,0,標點頻率
+p_endash,0,0,標點頻率
+connective_rate,0,0,詞彙多樣性／構詞
+non_ascii_letter_rate,0,0,詞彙多樣性／構詞
+fw_the,0,0,功能詞
+fw_to,0,0,功能詞
+fw_by,0,0,功能詞
+fw_as,0,0,功能詞
+fw_into,0,0,功能詞
+fw_although,0,0,功能詞
+fw_because,0,0,功能詞
+fw_when,0,0,功能詞
+fw_we,0,0,功能詞
+fw_our,0,0,功能詞
+fw_i,0,0,功能詞
+fw_they,0,0,功能詞
+fw_moreover,0,0,功能詞
+fw_indeed,0,0,功能詞
+question_sent_share,0,0,句型
+quote_end_sent_share,0,0,句型
+n_paragraphs,0,0,排版／其他
+newline_per_100w,0,0,排版／其他
+md_bold,0,0,排版／其他
+md_heading,0,0,排版／其他
+md_ul,0,0,排版／其他
+md_ol,0,0,排版／其他
+md_code_fence,0,0,排版／其他
+md_inline_code,0,0,排版／其他
+blank_lines,0,0,排版／其他
+unicode_math,0,0,排版／其他

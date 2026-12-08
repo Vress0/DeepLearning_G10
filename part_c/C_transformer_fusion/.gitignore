@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# 由競賽資料衍生（含 id、標籤或逐篇向量）；請勿公開上傳
+embeddings/
+results/oof_predictions.csv
+results/oof_proba_*.npy

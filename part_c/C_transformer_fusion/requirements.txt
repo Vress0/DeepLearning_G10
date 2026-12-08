@@ -1,0 +1,20 @@
+# C_transformer_fusion 實際使用並驗證過的版本；Python 3.12.13，macOS arm64（Apple M5），CPU 執行
+# 另需同層的 ../C_integration_kit（stylo_kit 1.0.0，以 sys.path 唯讀匯入）
+huggingface_hub==2.6.0
+ipykernel==7.4.0
+joblib==1.6.0
+jupyter_client==8.10.0
+matplotlib==3.11.2
+nbconvert==7.17.2
+nbformat==5.11.1
+nltk==3.10.4
+numpy==2.5.5
+pandas==3.1.1
+pytest==9.2.0
+safetensors==0.8.0
+scikit-learn==1.9.1
+scipy==1.18.1
+sentencepiece==0.2.3
+tokenizers==0.23.3
+torch==2.15.0
+transformers==5.27.0

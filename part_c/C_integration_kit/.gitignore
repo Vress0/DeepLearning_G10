@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+*.egg-info/
+# 由競賽資料衍生的輸出（含 id 與標籤）；請勿公開上傳
+outputs/
+runs/
+audit/audit_results/A7_near_duplicates_cross_prompt.csv

@@ -1,0 +1,16 @@
+{
+  "K1_folds_and_C_identical_to_cp2": true,
+  "K2_base_fit_trace_clean": true,
+  "K3_meta_train_excludes_outer_val": true,
+  "K4_meta_perturbation_invariant": true,
+  "K5_permuted_label_BA": {
+    "S1_tfidf_stylo": 0.0465,
+    "S2_roberta_stylo": 0.0475,
+    "S3_soft_vote": 0.0454,
+    "S4_weighted_vote": 0.0453,
+    "S5_stacking_lr": 0.0594
+  },
+  "K6_S1_matches_CP2_E4": 1.0,
+  "K6_S2_max_abs_diff_vs_T1": 0.0,
+  "test_csv_used": false
+}

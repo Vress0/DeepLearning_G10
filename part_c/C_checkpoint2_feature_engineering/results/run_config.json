@@ -1,0 +1,215 @@
+{
+  "date_run": "2026-12-08 10:56:04 +0800",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "cpu": "Apple M5",
+    "n_cpu": 10,
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "nltk": "3.10.4",
+    "joblib": "1.6.0",
+    "stylo_features": "2.0.0",
+    "train_csv_md5": "61f581c1bdd4664d588a7c23c413ba0a"
+  },
+  "seeds": {
+    "global": 42,
+    "outer_GroupKFold": 42,
+    "inner_GroupKFold": 42,
+    "mutual_info": 42,
+    "permutation_importance": 42,
+    "bootstrap": 42,
+    "LinearSVC": 42
+  },
+  "cv": {
+    "outer": "GroupKFold(n_splits=5, shuffle=True, random_state=42) by prompt_id",
+    "inner": "GroupKFold(n_splits=3, shuffle=True, random_state=42) by prompt_id, 用於選 C（平均 BA 最高；同分取較小 C）"
+  },
+  "C_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "word_tfidf": {
+    "analyzer": "word",
+    "ngram_range": "(1, 2)",
+    "min_df": "2",
+    "sublinear_tf": "True",
+    "lowercase": "True",
+    "token_pattern": "(?u)\\b\\w+\\b",
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "char_tfidf": {
+    "analyzer": "char",
+    "ngram_range": "(1, 5)",
+    "min_df": "2",
+    "sublinear_tf": "True",
+    "lowercase": "False",
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "logistic_regression": {
+    "solver": "lbfgs",
+    "max_iter": 5000,
+    "tol": 0.0001
+  },
+  "linear_svc": {
+    "max_iter": 20000,
+    "dual": "auto",
+    "random_state": 42
+  },
+  "stylo_block": {
+    "one_hot": [
+      "style_apostrophe",
+      "style_dquote",
+      "style_emdash"
+    ],
+    "variance_threshold": "std > 0 on train fold",
+    "scaler": "StandardScaler(train fold)",
+    "clip": 5.0,
+    "fusion_weight": "w / sqrt(d)"
+  },
+  "mi_selection": {
+    "n_neighbors": 3,
+    "permutations": 20,
+    "threshold": "95th percentile of shuffled-label MI"
+  },
+  "eta_selection": "eta2_model > eta2_prompt on complete-18-model prompts in train fold",
+  "bootstrap": {
+    "unit": "prompt_id",
+    "n_boot": 2000,
+    "ci": "percentile 95%"
+  },
+  "n_stylo_features": 122,
+  "n_cp2_new_features": 28,
+  "experiments": {
+    "E1": {
+      "name": "Word TF-IDF",
+      "word": true,
+      "char": false,
+      "char_normalized": false,
+      "stylo": null,
+      "stylo_cols": "all",
+      "classifier": "lr",
+      "runtime_sec": 13.3
+    },
+    "E2": {
+      "name": "Word + Char TF-IDF",
+      "word": true,
+      "char": true,
+      "char_normalized": false,
+      "stylo": null,
+      "stylo_cols": "all",
+      "classifier": "lr",
+      "runtime_sec": 77.4
+    },
+    "E3": {
+      "name": "僅文體特徵",
+      "word": false,
+      "char": false,
+      "char_normalized": false,
+      "stylo": "all",
+      "stylo_cols": "all",
+      "classifier": "lr",
+      "runtime_sec": 7.4
+    },
+    "E4": {
+      "name": "Word + Char + 文體（全部）",
+      "word": true,
+      "char": true,
+      "char_normalized": false,
+      "stylo": "all",
+      "stylo_cols": "all",
+      "classifier": "lr",
+      "runtime_sec": 134.1
+    },
+    "E5a": {
+      "name": "Word + Char + 文體（MI 篩選）",
+      "word": true,
+      "char": true,
+      "char_normalized": false,
+      "stylo": "mi",
+      "stylo_cols": "all",
+      "classifier": "lr",
+      "runtime_sec": 185.7
+    },
+    "E5b": {
+      "name": "Word + Char + 文體（η² 篩選）",
+      "word": true,
+      "char": true,
+      "char_normalized": false,
+      "stylo": "eta",
+      "stylo_cols": "all",
+      "classifier": "lr",
+      "runtime_sec": 163.4
+    },
+    "S1": {
+      "name": "僅文體（只用 CP1 的 94 個特徵）",
+      "word": false,
+      "char": false,
+      "char_normalized": false,
+      "stylo": "all",
+      "stylo_cols": "CP1 subset",
+      "classifier": "lr",
+      "runtime_sec": 3.4
+    },
+    "S2": {
+      "name": "Word + Char（標點字形正規化）",
+      "word": true,
+      "char": true,
+      "char_normalized": true,
+      "stylo": null,
+      "stylo_cols": "all",
+      "classifier": "lr",
+      "runtime_sec": 77.3
+    },
+    "S3": {
+      "name": "Word + Char（正規化）+ 文體",
+      "word": true,
+      "char": true,
+      "char_normalized": true,
+      "stylo": "all",
+      "stylo_cols": "all",
+      "classifier": "lr",
+      "runtime_sec": 136.0
+    },
+    "S4": {
+      "name": "Word + Char（Linear SVM）",
+      "word": true,
+      "char": true,
+      "char_normalized": false,
+      "stylo": null,
+      "stylo_cols": "all",
+      "classifier": "svm",
+      "runtime_sec": 48.5
+    },
+    "S5": {
+      "name": "Word + Char + 文體（Linear SVM）",
+      "word": true,
+      "char": true,
+      "char_normalized": false,
+      "stylo": "all",
+      "stylo_cols": "all",
+      "classifier": "svm",
+      "runtime_sec": 44.3
+    },
+    "S6": {
+      "name": "Word + Char + 文體（只用 CP1 的 94 個）",
+      "word": true,
+      "char": true,
+      "char_normalized": false,
+      "stylo": "all",
+      "stylo_cols": "CP1 subset",
+      "classifier": "lr",
+      "runtime_sec": 136.3
+    }
+  },
+  "train_csv_md5_before": "61f581c1bdd4664d588a7c23c413ba0a",
+  "train_csv_md5_after": "61f581c1bdd4664d588a7c23c413ba0a"
+}

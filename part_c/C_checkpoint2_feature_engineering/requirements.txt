@@ -1,0 +1,14 @@
+# Checkpoint 2（C｜特徵工程）實際使用並驗證過的版本；Python 3.12.13（macOS arm64），不需要 GPU
+# 與 CP1（../C_stylometric_analysis/requirements.txt）相同的環境，可共用同一個 .venv
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+nltk==3.10.4
+# 執行 / 匯出 Notebook
+ipykernel==7.4.0
+jupyter_client==8.10.0
+nbformat==5.11.1
+nbconvert==7.17.2

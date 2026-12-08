@@ -1,0 +1,7 @@
+﻿檢查,A,B,A_tokens,B_tokens,token_ids_identical,contains_unk
+直撇號 vs 彎撇號,don't,don’t,"['don', ""'t""]","['don', 'âĢ', 'Ļ', 't']",False,False
+直雙引號 vs 彎雙引號,"""x""",“x”,"['""', 'x', '""']","['âĢ', 'ľ', 'x', 'âĢ', 'Ŀ']",False,False
+hyphen vs em dash,a-b,a—b,"['a', '-', 'b']","['a', 'âĢĶ', 'b']",False,False
+hyphen vs en dash,a-b,a–b,"['a', '-', 'b']","['a', 'âĢĵ', 'b']",False,False
+緊貼 vs 空白 dash,a—b,a – b,"['a', 'âĢĶ', 'b']","['a', 'ĠâĢĵ', 'Ġb']",False,False
+空白 vs 緊貼 em dash,x — y,x—y,"['x', 'ĠâĢĶ', 'Ġy']","['x', 'âĢĶ', 'y']",False,False

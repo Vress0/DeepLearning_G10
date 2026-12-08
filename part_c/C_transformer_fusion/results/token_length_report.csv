@@ -1,0 +1,2 @@
+n_docs,mean_tokens,median,p95,p99,max,max_length,n_truncated_if_single_window,share_truncated,decode_roundtrip_exact
+2699,149.96406076324564,132.0,287.0,319.0,387,512,0,0.0,1.0

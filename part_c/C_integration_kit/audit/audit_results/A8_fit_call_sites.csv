@@ -1,0 +1,13 @@
+file,line,code
+cp2_experiments.py,119,grand = Xf.mean(0)
+cp2_experiments.py,121,ss_model = sum((yf == m).sum() * (Xf[yf == m].mean(0) - grand) ** 2 for m in np.unique(yf))
+cp2_experiments.py,122,ss_prompt = sum((gf == p).sum() * (Xf[gf == p].mean(0) - grand) ** 2 for p in np.unique(gf))
+cp2_experiments.py,133,"def fit_transform(self, F: pd.DataFrame, y: np.ndarray, groups: np.ndarray) -> np.ndarray:"
+cp2_experiments.py,136,keep = X.std(0) > 0                                   # VarianceThreshold（訓練折）
+cp2_experiments.py,141,"mi = mutual_info_classif(Xk, y, discrete_features=dk, n_neighbors=3, random_state=SEED)"
+cp2_experiments.py,143,"null = np.array([mutual_info_classif(Xk, rng.permutation(y), discrete_features=dk, n_neighbors=3,"
+cp2_experiments.py,156,"self.mean_, self.std_ = Xs.mean(0), Xs.std(0)"
+cp2_experiments.py,177,blocks_tr.append(vec.fit_transform(texts[tr])); blocks_va.append(vec.transform(texts[va]))
+cp2_experiments.py,182,blocks_tr.append(vec.fit_transform(src[tr])); blocks_va.append(vec.transform(src[va]))
+cp2_experiments.py,187,"blocks_tr.append(sp.csr_matrix(blk.fit_transform(F.iloc[tr], y[tr], groups[tr])))"
+cp2_experiments.py,205,"clf = make_clf(spec, C).fit(Xtr, ytr)"

@@ -1,0 +1,13 @@
+﻿項目,數值
+載入 tokenizer 與 encoder（本機快取）,見第 3 節，數秒
+"embedding 擷取（CPU，2,699 篇）",57.8 秒（21.4 ms／篇）
+"文體特徵萃取（2,699 篇）",1.2 秒（0.45 ms／篇）
+分類頭訓練（45 次＝3 條件 × 5 折 × 3 seed）,33 秒
+  T0_transformer 每次訓練（中位數）,0.8 秒，best epoch 中位數 64
+  T1_transformer_stylo122 每次訓練（中位數）,0.6 秒，best epoch 中位數 20
+  T2_transformer_stylo94 每次訓練（中位數）,0.7 秒，best epoch 中位數 28
+分類頭參數量,"T0_transformer: 15,378; T1_transformer_stylo122: 24,210; T2_transformer_stylo94: 22,418"
+encoder 參數量（凍結）,"124,055,040"
+行程峰值記憶體（RSS）,2.35 GB
+"估計 4,000 篇測試資料推論（embedding＋文體）",約 87 秒（CPU）
+硬體,Apple M5，10 核心，24.0 GB；未使用 GPU（MPS 可用但為了可重現性使用 CPU）

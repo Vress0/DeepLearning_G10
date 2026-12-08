@@ -1,0 +1,95 @@
+﻿feature,group,definition,status
+n_words,length,見 Notebook 第 4 節定義表,ok
+p_comma,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_period,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_colon,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_semicolon,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_paren,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,rare（<1% 文章出現，僅描述）
+p_question,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_exclam,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,rare（<1% 文章出現，僅描述）
+p_dq_straight,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_dq_curly,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_sq_straight,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_sq_curly,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_hyphen,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_endash,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,rare（<1% 文章出現，僅描述）
+p_emdash,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_emdash_spaced,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+p_emdash_tight,punctuation,次／100 詞（原始 Unicode 字元計數 ÷ word tokens × 100）,ok
+style_apostrophe,glyph_style(nominal),名目：0 無／1 直式或緊貼／2 彎式或空白／3 混用,nominal/flag
+style_dquote,glyph_style(nominal),名目：0 無／1 直式或緊貼／2 彎式或空白／3 混用,nominal/flag
+style_emdash,glyph_style(nominal),名目：0 無／1 直式或緊貼／2 彎式或空白／3 混用,nominal/flag
+avg_word_len,lexical,見 Notebook 第 4 節定義表,ok
+ttr,lexical,見 Notebook 第 4 節定義表,ok
+hapax_ratio,lexical,見 Notebook 第 4 節定義表,ok
+mattr50,lexical,見 Notebook 第 4 節定義表,ok
+mattr_fallback,lexical,見 Notebook 第 4 節定義表,nominal/flag
+function_word_share,lexical,見 Notebook 第 4 節定義表,ok
+connective_rate,lexical,見 Notebook 第 4 節定義表,ok
+fw_the,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_a,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_an,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_of,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_in,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_to,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_for,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_with,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_on,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_by,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_from,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_as,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_into,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_and,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_but,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_or,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_yet,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_so,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_nor,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_that,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_which,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_while,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_although,function_word,該功能詞次數／100 詞（小寫比對）,rare（<1% 文章出現，僅描述）
+fw_because,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_when,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_if,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_it,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_this,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_these,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_its,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_we,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_our,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_you,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_i,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_they,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_not,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_however,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_thus,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_therefore,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_moreover,function_word,該功能詞次數／100 詞（小寫比對）,rare（<1% 文章出現，僅描述）
+fw_instead,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_rather,function_word,該功能詞次數／100 詞（小寫比對）,ok
+fw_indeed,function_word,該功能詞次數／100 詞（小寫比對）,constant（排除）
+fw_even,function_word,該功能詞次數／100 詞（小寫比對）,ok
+n_sentences,sentence,見 Notebook 第 4 節定義表,ok
+sent_len_mean,sentence,見 Notebook 第 4 節定義表,ok
+sent_len_std,sentence,見 Notebook 第 4 節定義表,ok
+sent_len_cv,sentence,見 Notebook 第 4 節定義表,ok
+sent_len_max,sentence,見 Notebook 第 4 節定義表,ok
+short_sent_share,sentence,見 Notebook 第 4 節定義表,ok
+long_sent_share,sentence,見 Notebook 第 4 節定義表,ok
+question_sent_share,sentence,見 Notebook 第 4 節定義表,ok
+conj_start_share,sentence,見 Notebook 第 4 節定義表,ok
+n_paragraphs,other,見 Notebook 第 4 節定義表,constant（排除）
+newline_per_100w,other,見 Notebook 第 4 節定義表,constant（排除）
+md_bold,other,Markdown 標記次數（regex）,constant（排除）
+md_italic,typography,Markdown 標記次數（regex）,rare（<1% 文章出現，僅描述）
+md_heading,other,Markdown 標記次數（regex）,constant（排除）
+md_ul,other,Markdown 標記次數（regex）,constant（排除）
+md_ol,other,Markdown 標記次數（regex）,constant（排除）
+md_code_fence,other,Markdown 標記次數（regex）,constant（排除）
+md_inline_code,other,Markdown 標記次數（regex）,constant（排除）
+blank_lines,other,見 Notebook 第 4 節定義表,constant（排除）
+latex_inline,typography,見 Notebook 第 4 節定義表,rare（<1% 文章出現，僅描述）
+unicode_math,typography,見 Notebook 第 4 節定義表,rare（<1% 文章出現，僅描述）
+digit_per_100w,typography,見 Notebook 第 4 節定義表,ok
+capital_ratio,typography,見 Notebook 第 4 節定義表,ok

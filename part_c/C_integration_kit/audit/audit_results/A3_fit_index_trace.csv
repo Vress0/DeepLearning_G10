@@ -1,0 +1,13 @@
+spec,call,role,n_fit_rows,fit_rows_in_outer_val,eval_rows_in_outer_val,final_fit_equals_outer_train
+E4,0,inner,1439,0,0,False
+E4,1,inner,1439,0,0,False
+E4,2,inner,1440,0,0,False
+E4,3,outer_final,2159,0,540,True
+E5a,0,inner,1439,0,0,False
+E5a,1,inner,1439,0,0,False
+E5a,2,inner,1440,0,0,False
+E5a,3,outer_final,2159,0,540,True
+E5b,0,inner,1439,0,0,False
+E5b,1,inner,1439,0,0,False
+E5b,2,inner,1440,0,0,False
+E5b,3,outer_final,2159,0,540,True
