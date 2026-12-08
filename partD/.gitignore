@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/raw/*
+data/processed/*
+experiments/results/*
+experiments/predictions/*
+experiments/logs/*
+!experiments/results/.gitkeep
+!experiments/predictions/.gitkeep
+!experiments/logs/.gitkeep
+submissions/*.csv
+models/
+.pytest_cache/
