@@ -22,7 +22,7 @@ C_stylometric_analysis/
 ├── make_slides_easy.py       產生易讀版簡報（進度報告用，正文 18 pt，細節在備忘稿）
 ├── make_slides_appendix.py   產生 2 頁研究附錄（特徵定義、統計方法、研究限制）
 ├── slide_export.py           以 PowerPoint 匯出 PDF／預覽的共用程式（用暫存檔，不影響已開啟的視窗）
-├── presentation/             完整版 C_stylometric_analysis.pptx／.pdf、易讀版 *_easy.pptx／.pdf、preview*/、QA 報告
+├── presentation/             完整版 C_stylometric_analysis.pptx／.pdf、易讀版 *_easy.pptx／.pdf、QA 報告（逐頁預覽 PNG 不上傳，可由 PDF 轉出）
 ├── results/                  統計結果 CSV（見下表）
 ├── .gitignore                排除 .venv、nltk_data、逐篇特徵
 ├── .venv/                    本機虛擬環境（不需上傳）

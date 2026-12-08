@@ -10,3 +10,5 @@ __pycache__/
 # 超過 GitHub 單檔 100 MB 上限：roberta-base 權重與 Kaggle Dataset 壓縮檔
 *.zip
 *.safetensors
+# 簡報匯出時產生的逐頁預覽 PNG（與 PDF 內容相同）
+preview*/
