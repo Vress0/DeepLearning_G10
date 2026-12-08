@@ -6,7 +6,9 @@ TF-IDF baseline remains usable in a CPU-only environment.
 from __future__ import annotations
 import argparse
 import json
+import logging
 import sys
+import time
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -17,14 +19,15 @@ from sklearn.metrics import accuracy_score, balanced_accuracy_score
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 from src.data.preprocessing import load_dataset
-from src.data.splits import make_group_splits
+from src.data.splits import load_group_splits, make_group_splits
 from src.evaluation.metrics import classification_metrics
 
 
 def _encode(texts, tokenizer, encoder, device, max_length: int, batch_size: int):
     import torch
     encoder.eval(); chunks = []
-    for start in range(0, len(texts), batch_size):
+    total = (len(texts) + batch_size - 1) // batch_size
+    for batch_number, start in enumerate(range(0, len(texts), batch_size), 1):
         batch = tokenizer(list(texts[start:start + batch_size]), padding=True, truncation=True,
                           max_length=max_length, return_tensors="pt").to(device)
         with torch.inference_mode():
@@ -32,6 +35,8 @@ def _encode(texts, tokenizer, encoder, device, max_length: int, batch_size: int)
             hidden = output.last_hidden_state
             mask = batch["attention_mask"].unsqueeze(-1).to(hidden.dtype)
             chunks.append((hidden * mask).sum(1) / mask.sum(1).clamp(min=1))
+        if batch_number == 1 or batch_number % 10 == 0 or batch_number == total:
+            logging.getLogger("frozen_embedding").info("embedding batch %d/%d", batch_number, total)
     return torch.cat(chunks).cpu().numpy()
 
 
@@ -45,24 +50,46 @@ def run(config: dict, base_dir: Path = ROOT) -> dict:
     if not train_path.is_absolute(): train_path = base_dir / train_path
     train = load_dataset(train_path, train=True)
     model_name = config.get("model_name", "microsoft/deberta-v3-small")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    logger = logging.getLogger("frozen_embedding")
+    started = time.perf_counter()
     tokenizer = AutoTokenizer.from_pretrained(model_name); encoder = AutoModel.from_pretrained(model_name)
+    for parameter in encoder.parameters(): parameter.requires_grad_(False)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu"); encoder.to(device)
-    emb = _encode(train["text"].tolist(), tokenizer, encoder, device, int(config.get("max_length", 512)), int(config.get("batch_size", 16)))
+    max_length = int(config.get("max_length", 512)); pooling = config.get("pooling", "mean")
+    if pooling != "mean": raise ValueError("Only attention-mask mean pooling is implemented")
+    if encoder.training or any(parameter.requires_grad for parameter in encoder.parameters()):
+        raise RuntimeError("Frozen embedding encoder is not fully eval/frozen")
+    extraction_batch_size = int(config.get("extraction_batch_size", config.get("batch_size", 16)))
+    extraction_started = time.perf_counter(); emb = _encode(train["text"].tolist(), tokenizer, encoder, device, max_length, extraction_batch_size); extraction_seconds = time.perf_counter() - extraction_started
     labels = sorted(train["model"].unique()); label_to_id = {v: i for i, v in enumerate(labels)}
-    y = train["model"].map(label_to_id).to_numpy(); splits = make_group_splits(train["model"], train["prompt_id"], int(config.get("n_splits", 5)), int(config.get("seed", 42)), base_dir / "experiments/results")
+    y = train["model"].map(label_to_id).to_numpy()
+    split_path = base_dir / "experiments/results/split_indices.npz"
+    splits = load_group_splits(split_path, train["model"], train["prompt_id"]) if split_path.exists() else make_group_splits(train["model"], train["prompt_id"], int(config.get("n_splits", 5)), int(config.get("seed", 42)), base_dir / "experiments/results")
     oof = np.empty(len(train), dtype=int); fold_rows = []
     for fold, (tr, va) in enumerate(splits, 1):
         clf = LogisticRegression(C=float(config.get("classifier_C", 4.0)), max_iter=2000,
                                  class_weight="balanced", random_state=int(config.get("seed", 42)))
         clf.fit(emb[tr], y[tr]); pred = clf.predict(emb[va]); oof[va] = pred
-        fold_rows.append({"fold": fold, "accuracy": accuracy_score(y[va], pred), "balanced_accuracy": balanced_accuracy_score(y[va], pred)})
+        fold_metrics = classification_metrics(y[va], pred, list(range(len(labels))))
+        fold_rows.append({"fold": fold, "accuracy": fold_metrics["accuracy"], "balanced_accuracy": fold_metrics["balanced_accuracy"], "f1_macro": fold_metrics["f1_macro"], "n_train": len(tr), "n_valid": len(va)})
+    total_seconds = time.perf_counter() - started
     metrics = classification_metrics(y, oof, list(range(len(labels))))
-    metrics.update({"model_name": model_name, "embedding_dim": int(emb.shape[1]), "device": str(device),
-                    "fold_balanced_accuracy_mean": float(np.mean([x["balanced_accuracy"] for x in fold_rows]))})
+    metrics.update({"model_name": model_name, "tokenizer_name": model_name, "max_length": max_length,
+                    "pooling": pooling, "embedding_batch_size": extraction_batch_size, "embedding_dim": int(emb.shape[1]), "device": str(device),
+                    "classifier": {"name": "LogisticRegression", "C": float(config.get("classifier_C", 4.0)), "max_iter": 2000, "class_weight": "balanced"},
+                    "extraction_seconds": extraction_seconds, "total_seconds": total_seconds,
+                    "fold_balanced_accuracy_mean": float(np.mean([x["balanced_accuracy"] for x in fold_rows])),
+                    "fold_balanced_accuracy_std": float(np.std([x["balanced_accuracy"] for x in fold_rows])),
+                    "fold_f1_macro_mean": float(np.mean([x["f1_macro"] for x in fold_rows])),
+                    "fold_f1_macro_std": float(np.std([x["f1_macro"] for x in fold_rows]))})
     out = base_dir / "experiments/results"; pred_dir = base_dir / "experiments/predictions"; out.mkdir(parents=True, exist_ok=True); pred_dir.mkdir(parents=True, exist_ok=True)
     (out / "frozen_embedding_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     pd.DataFrame(fold_rows).to_csv(out / "frozen_embedding_fold_scores.csv", index=False)
     pd.DataFrame({"id": train["id"], "prompt_id": train["prompt_id"], "true_model": train["model"], "predicted_model": [labels[i] for i in oof]}).to_csv(pred_dir / "frozen_embedding_oof_predictions.csv", index=False)
+    logger.info("Saved frozen embedding artifacts to %s", out)
+    (base_dir / "experiments/logs").mkdir(parents=True, exist_ok=True)
+    (base_dir / "experiments/logs/frozen_embedding.log").write_text(json.dumps({"model": model_name, "tokenizer": model_name, "device": str(device), "max_length": max_length, "pooling": pooling, "embedding_batch_size": extraction_batch_size, "embedding_dim": int(emb.shape[1]), "extraction_seconds": extraction_seconds, "total_seconds": total_seconds}, indent=2), encoding="utf-8")
     return metrics
 
 

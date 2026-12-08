@@ -9,7 +9,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 from src.data.preprocessing import load_dataset
-from src.data.splits import make_group_splits
+from src.data.splits import load_group_splits, make_group_splits
 from src.evaluation.metrics import classification_metrics
 from src.evaluation.visualize import save_loss_curve
 
@@ -43,7 +43,7 @@ def _evaluate(model, loader, device):
     m = classification_metrics(truth, predictions); m["loss"] = float(np.mean(losses)) if losses else float("nan"); return m
 
 
-def run(config: dict, base_dir: Path = ROOT, use_lora: bool = False) -> dict:
+def run(config: dict, base_dir: Path = ROOT, use_lora: bool = False, fold: int | None = None) -> dict:
     try:
         import torch
         from torch.utils.data import DataLoader
@@ -54,8 +54,11 @@ def run(config: dict, base_dir: Path = ROOT, use_lora: bool = False) -> dict:
     data_cfg = config.get("data", {}); path = Path(data_cfg.get("train_path", "train.csv"))
     if not path.is_absolute(): path = base_dir / path
     train = load_dataset(path, train=True); labels = sorted(train["model"].unique()); mapping = {v: i for i, v in enumerate(labels)}
-    y = train["model"].map(mapping).to_numpy(); splits = make_group_splits(y, train["prompt_id"], int(config.get("n_splits", 5)), seed)
-    tr_idx, va_idx = splits[0]
+    y = train["model"].map(mapping).to_numpy(); split_path = base_dir / "experiments/results/split_indices.npz"
+    splits = load_group_splits(split_path, y, train["prompt_id"]) if split_path.exists() else make_group_splits(y, train["prompt_id"], int(config.get("n_splits", 5)), seed, base_dir / "experiments/results")
+    fold = 0 if fold is None else int(fold)
+    if fold < 0 or fold >= len(splits): raise ValueError(f"fold must be between 0 and {len(splits)-1}")
+    tr_idx, va_idx = splits[fold]
     name = config.get("model_name", "microsoft/deberta-v3-small"); tokenizer = AutoTokenizer.from_pretrained(name)
     if tokenizer.pad_token is None: tokenizer.pad_token = tokenizer.eos_token
     model = AutoModelForSequenceClassification.from_pretrained(name, num_labels=len(labels), id2label={i: x for i, x in enumerate(labels)}, label2id=mapping)
@@ -71,7 +74,7 @@ def run(config: dict, base_dir: Path = ROOT, use_lora: bool = False) -> dict:
     epochs = int(config.get("epochs", 3)); accum = max(1, int(config.get("gradient_accumulation_steps", 1))); total_steps = (len(train_loader) * epochs + accum - 1) // accum
     warmup = int(total_steps * float(config.get("warmup_ratio", .1))); scheduler_fn = get_cosine_schedule_with_warmup if config.get("scheduler", "linear") == "cosine" else get_linear_schedule_with_warmup; scheduler = scheduler_fn(optimizer, warmup, total_steps)
     use_amp = bool(config.get("fp16", True)) and device.type == "cuda"; scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
-    out = base_dir / config.get("output_dir", "experiments/transformer"); out.mkdir(parents=True, exist_ok=True); history = []; best = float("inf"); stale = 0; patience = int(config.get("patience", 2)); started = time.perf_counter()
+    out = base_dir / config.get("output_dir", "experiments/transformer") / f"fold_{fold + 1}"; out.mkdir(parents=True, exist_ok=True); history = []; best = float("inf"); stale = 0; patience = int(config.get("patience", 2)); started = time.perf_counter()
     for epoch in range(1, epochs + 1):
         model.train(); optimizer.zero_grad(set_to_none=True); running = []
         for step, batch in enumerate(train_loader, 1):
@@ -87,13 +90,25 @@ def run(config: dict, base_dir: Path = ROOT, use_lora: bool = False) -> dict:
             stale += 1
             if stale >= patience: break
     elapsed = time.perf_counter() - started; history_df = pd.DataFrame(history); history_df.to_csv(out / "epoch_metrics.csv", index=False); save_loss_curve(history_df, out / "loss_curve.png")
-    config_out = dict(config); config_out.update({"use_lora": use_lora, "device": str(device), "training_seconds": elapsed, "n_train": len(tr_idx), "n_valid": len(va_idx)}); (out / "config.json").write_text(json.dumps(config_out, indent=2), encoding="utf-8"); (out / "metrics.json").write_text(json.dumps(history[-1] if history else {}, indent=2), encoding="utf-8")
+    config_out = dict(config); config_out.update({"use_lora": use_lora, "fold": fold + 1, "device": str(device), "training_seconds": elapsed, "n_train": len(tr_idx), "n_valid": len(va_idx)}); (out / "config.json").write_text(json.dumps(config_out, indent=2), encoding="utf-8"); (out / "metrics.json").write_text(json.dumps(history[-1] if history else {}, indent=2), encoding="utf-8")
+    # Persist validation predictions so a multi-fold driver can assemble OOF output.
+    model.eval(); predictions = []
+    with torch.inference_mode():
+        for batch in valid_loader:
+            batch = {k: v.to(device) for k, v in batch.items()}; predictions.extend(model(**batch).logits.argmax(-1).cpu().numpy())
+    pd.DataFrame({"row_index": va_idx, "true_model": train.iloc[va_idx]["model"].to_numpy(), "predicted_model": [labels[i] for i in predictions]}).to_csv(out / "validation_predictions.csv", index=False)
     return history[-1] if history else {}
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("--config", default="configs/transformer.yaml"); p.add_argument("--lora", action="store_true"); args = p.parse_args(); cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8")) or {}
-    try: print(json.dumps(run(cfg, use_lora=args.lora), indent=2))
+    p = argparse.ArgumentParser(); p.add_argument("--config", default="configs/transformer.yaml"); p.add_argument("--lora", action="store_true"); p.add_argument("--fold", type=int, help="1-based fold; omit with --all-folds"); p.add_argument("--all-folds", action="store_true"); args = p.parse_args(); cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8")) or {}
+    try:
+        if args.all_folds:
+            fold_count = int(cfg.get("n_splits", 5)); results = [run(cfg, use_lora=args.lora, fold=i) for i in range(fold_count)]
+            print(json.dumps(results, indent=2))
+        else:
+            fold = None if args.fold is None else args.fold - 1
+            print(json.dumps(run(cfg, use_lora=args.lora, fold=fold), indent=2))
     except ImportError as exc: raise SystemExit(str(exc)) from exc
 
 
