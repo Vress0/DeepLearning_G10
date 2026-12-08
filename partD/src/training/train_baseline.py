@@ -11,7 +11,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yaml
-from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import accuracy_score, balanced_accuracy_score
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +20,7 @@ from src.data.preprocessing import load_dataset, make_submission
 from src.evaluation.metrics import classification_metrics
 from src.evaluation.visualize import save_confusion_matrix
 from src.models.tfidf_lr import build_tfidf_lr
+from src.data.splits import make_group_splits
 
 
 def read_config(path: str | Path) -> dict:
@@ -42,11 +42,10 @@ def run(config: dict, base_dir: Path = ROOT) -> dict:
     group_col = data_cfg.get("group_column", "prompt_id")
     X, y, groups = train[text_col], train[target_col], train[group_col]
     val_cfg = config.get("validation", {})
-    cv = StratifiedGroupKFold(n_splits=int(val_cfg.get("n_splits", 5)), shuffle=bool(val_cfg.get("shuffle", True)), random_state=int(val_cfg.get("random_state", seed)))
+    split_output = base_dir / config.get("outputs", {}).get("results_dir", "experiments/results")
+    splits = make_group_splits(y, groups, int(val_cfg.get("n_splits", 5)), int(val_cfg.get("random_state", seed)), split_output)
     oof = np.empty(len(train), dtype=object); fold_rows = []
-    for fold, (tr_idx, va_idx) in enumerate(cv.split(X, y, groups), 1):
-        if set(groups.iloc[tr_idx]) & set(groups.iloc[va_idx]):
-            raise RuntimeError(f"prompt leakage detected in fold {fold}")
+    for fold, (tr_idx, va_idx) in enumerate(splits, 1):
         model = build_tfidf_lr(config, seed)
         model.fit(X.iloc[tr_idx], y.iloc[tr_idx]); pred = model.predict(X.iloc[va_idx]); oof[va_idx] = pred
         fold_rows.append({"fold": fold, "n_train": len(tr_idx), "n_valid": len(va_idx),
