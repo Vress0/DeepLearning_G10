@@ -1,0 +1,11 @@
+method,fold,train_rows,val_rows,train_prompts,val_prompts,overlap_prompts,train_classes,val_classes
+GroupKFold,1,2159,540,120,30,0,18,18
+GroupKFold,2,2159,540,120,30,0,18,18
+GroupKFold,3,2159,540,120,30,0,18,18
+GroupKFold,4,2159,540,120,30,0,18,18
+GroupKFold,5,2160,539,120,30,0,18,18
+StratifiedKFold,1,2159,540,150,148,148,18,18
+StratifiedKFold,2,2159,540,150,149,149,18,18
+StratifiedKFold,3,2159,540,150,147,147,18,18
+StratifiedKFold,4,2159,540,150,149,149,18,18
+StratifiedKFold,5,2160,539,150,147,147,18,18

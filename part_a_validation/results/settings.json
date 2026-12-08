@@ -1,0 +1,16 @@
+{
+  "sklearn_version": "1.6.1",
+  "rows": 2699,
+  "classes": 18,
+  "prompts": 150,
+  "seed": 42,
+  "model": "Word(1–2)+Char(3–5) TF-IDF + Logistic Regression",
+  "C": 1.0,
+  "solver": "saga",
+  "max_iter": 500,
+  "tol": 0.001,
+  "min_df": 2,
+  "word_max_features": 20000,
+  "char_max_features": 30000,
+  "lowercase": false
+}
