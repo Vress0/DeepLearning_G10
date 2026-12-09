@@ -1,0 +1,34 @@
+seed: 42
+data:
+  train_path: train.csv
+  test_path: test.csv
+  text_column: text
+  target_column: model
+  group_column: prompt_id
+validation:
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+features:
+  word:
+    analyzer: word
+    ngram_range: [1, 2]
+    min_df: 2
+    max_features: 150000
+    sublinear_tf: true
+    strip_accents: unicode
+  char:
+    analyzer: char
+    ngram_range: [3, 5]
+    min_df: 2
+    max_features: 200000
+    sublinear_tf: true
+classifier:
+  C: 4.0
+  solver: lbfgs
+  max_iter: 3000
+  class_weight: balanced
+outputs:
+  results_dir: experiments/results
+  predictions_dir: experiments/predictions
+  logs_dir: experiments/logs

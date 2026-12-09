@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/raw/*
+data/processed/*
+experiments/results/*
+experiments/predictions/*
+experiments/logs/*
+!experiments/results/.gitkeep
+!experiments/predictions/.gitkeep
+!experiments/logs/.gitkeep
+submissions/*.csv
+models/
+.pytest_cache/
+
+# Large Phase 3 fine-tuning checkpoints are retained locally, not in Git
+outputs/phase3/full_finetuning/fold_*/best_model/model.safetensors
+

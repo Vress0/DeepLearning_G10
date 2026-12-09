@@ -1,0 +1,11 @@
+{
+  "epoch": 3,
+  "train_loss": 2.3925325126559644,
+  "validation_loss": 2.3471350952431007,
+  "accuracy": 0.14074074074074075,
+  "balanced_accuracy": 0.14074074074074075,
+  "precision_macro": 0.11160625143264263,
+  "recall_macro": 0.14074074074074075,
+  "f1_macro": 0.09402624005378918,
+  "epoch_seconds": 52.30885660002241
+}

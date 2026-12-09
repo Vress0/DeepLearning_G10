@@ -1,0 +1,6 @@
+model,total_five_fold_seconds,peak_cuda_memory_mib
+Frozen embedding extraction,62.873540100001264,
+Full fine-tuning,1259.5335296999547,2739.21435546875
+LoRA final,689.5183922000579,1432.3662109375
+LoRA initial LR diagnostic,632.3529766000574,1432.3662109375
+LoRA tuned LR (earlier),748.2501955999178,1432.3662109375

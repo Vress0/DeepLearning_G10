@@ -1,0 +1,14 @@
+{
+  "best_validation_loss": 2.0524808927818583,
+  "training_seconds": 254.28075100004207,
+  "peak_cuda_memory_bytes": 2871606272,
+  "epoch": 3,
+  "train_loss": 2.007545553975635,
+  "validation_loss": 2.0524808927818583,
+  "accuracy": 0.21851851851851853,
+  "balanced_accuracy": 0.2185185185185185,
+  "precision_macro": 0.1993147435545817,
+  "recall_macro": 0.2185185185185185,
+  "f1_macro": 0.18075288217380928,
+  "epoch_seconds": 89.81793289998313
+}

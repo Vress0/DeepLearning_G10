@@ -1,0 +1,24 @@
+seed: 42
+data:
+  train_path: train.csv
+n_splits: 5
+model_name: microsoft/deberta-v3-small
+local_files_only: true
+max_length: 384
+batch_size: 4
+epochs: 3
+learning_rate: 1.0e-4
+head_learning_rate: 1.0e-3
+weight_decay: 0.01
+warmup_ratio: 0.1
+gradient_accumulation_steps: 2
+fp16: true
+gradient_checkpointing: false
+patience: 2
+log_every_steps: 100
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [query_proj, key_proj, value_proj]
+training_output_dir: outputs/phase3/lora_final

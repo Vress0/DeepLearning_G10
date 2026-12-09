@@ -1,0 +1,2 @@
+model,accuracy,balanced_accuracy,f1_macro
+LoRA initial LR diagnostic,0.0570581696924787,0.057109122545364155,0.0285318549501055
