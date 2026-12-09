@@ -1,0 +1,5 @@
+model,total_parameters,trainable_parameters
+TF-IDF + Logistic Regression,,
+Frozen DeBERTa + Logistic Regression,,
+DeBERTa Full Fine-tuning,141908754.0,141908754.0
+DeBERTa LoRA (final),141908754.0,235026.0

@@ -12,3 +12,7 @@ experiments/logs/*
 submissions/*.csv
 models/
 .pytest_cache/
+
+# Large Phase 3 fine-tuning checkpoints are retained locally, not in Git
+outputs/phase3/full_finetuning/fold_*/best_model/model.safetensors
+

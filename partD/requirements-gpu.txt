@@ -1,0 +1,8 @@
+# Install the CUDA PyTorch wheel first (see README.md) so pip cannot replace it
+# with a CPU build. This file contains the project and Transformer dependencies.
+-r requirements.txt
+transformers==5.27.0
+peft==0.22.0
+accelerate==1.16.0
+sentencepiece==0.2.3
+protobuf>=5.0
