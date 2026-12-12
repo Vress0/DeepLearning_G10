@@ -5,6 +5,7 @@ scipy>=1.10
 matplotlib>=3.7
 seaborn>=0.12
 PyYAML>=6.0
+pyarrow>=14.0
 # Optional Transformer/LoRA stack:
 # torch>=2.1
 # transformers>=4.40

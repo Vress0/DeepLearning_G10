@@ -1,0 +1,2 @@
+2026-12-12 16:50:02,095 INFO Loading frozen encoder microsoft/deberta-v3-small from local cache
+2026-12-12 16:50:31,589 INFO Saved final classifier and 2699 x 768 embeddings in 9.2s on cuda

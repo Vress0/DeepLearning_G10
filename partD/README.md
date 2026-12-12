@@ -78,7 +78,20 @@ Results, fold checkpoints/adapters, OOF predictions, plots and logs are stored i
 conda run -n name-that-llm-gpu python -m src.evaluation.phase3_analysis
 ```
 
-The report is `outputs/phase3/PHASE3_REPORT.md`. Frozen embeddings were the best individual method. Equal soft voting scored 0.3861 accuracy / 0.3860 balanced accuracy / 0.3811 Macro F1; weighted voting scored 0.3876 / 0.3875 / 0.3811. Weighted voting and stacking are exploratory because the base OOF predictions were not produced by nested cross-fitting. Full Transformer fine-tuning and LoRA underperformed the frozen embedding classifier in these configurations. No Kaggle test labels were used. Hyperparameter sweeps and final all-data retraining remain deferred.
+The report is `outputs/phase3/PHASE3_REPORT.md`. Frozen embeddings were the best individual method. Equal soft voting scored 0.3861 accuracy / 0.3860 balanced accuracy / 0.3811 Macro F1; weighted voting scored 0.3876 / 0.3875 / 0.3811. Weighted voting and stacking are exploratory because the base OOF predictions were not produced by nested cross-fitting. Full Transformer fine-tuning and LoRA underperformed the frozen embedding classifier in these configurations. No Kaggle test labels were used. Hyperparameter sweeps and Kaggle Internet-Off submission scoring remain deferred; the Phase 4 final all-data fit is complete.
+
+## Phase 4 final model and first submission
+
+Phase 3 selected frozen `microsoft/deberta-v3-small` embeddings with balanced Logistic Regression. Phase 4 fits that configuration on all 2,699 labelled rows; this final fit is for inference and has no independent validation score. It writes the classifier, saved label ordering, fit configuration/summary, extracted training embeddings and row mapping under `outputs/phase4/final_model/`.
+
+```powershell
+conda run -n name-that-llm-gpu python -m src.training.train_final_frozen --config configs/transformer.yaml
+conda run -n name-that-llm-gpu python -m src.training.package_phase4_assets
+```
+
+`outputs/phase4/kaggle_model_assets/` is a standalone offline bundle; its ZIP is `outputs/phase4/kaggle_model_assets.zip`. Upload the bundle contents as a Kaggle Dataset named `name-that-llm-frozen-model`, attach it with the competition data, then run `notebooks/kaggle_submission.ipynb` with Internet Off. The notebook uses local-only Hugging Face loading and writes `/kaggle/working/submission.parquet`. It falls back to CPU if CUDA is unavailable.
+
+The notebook was executed locally end to end against the repository's three-row `test.csv` preview. Its Parquet output passed schema, ID order, row count, label and read-back checks. This verifies the inference pipeline only; it does not measure hidden-test or competition performance. See `outputs/phase4/PHASE4_REPORT.md` for environment, artifacts and limitations. `pyarrow` is included in `requirements.txt` for Parquet output.
 
 ## Data
 

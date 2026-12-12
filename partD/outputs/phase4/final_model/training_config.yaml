@@ -1,0 +1,37 @@
+source_config: configs\transformer.yaml
+model_name: microsoft/deberta-v3-small
+tokenizer_name: microsoft/deberta-v3-small
+max_length: 384
+pooling: attention_mask_mean
+normalize_embeddings: false
+fp16_autocast_on_cuda: true
+embedding_extraction_batch_size: 16
+classifier:
+  name: LogisticRegression
+  C: 4.0
+  max_iter: 2000
+  class_weight: balanced
+  solver: lbfgs
+  random_state: 42
+seed: 42
+training_rows: 2699
+label_classes:
+- claude-fable-5
+- claude-opus-4-6
+- claude-opus-4-8
+- claude-opus-5
+- claude-sonnet-5
+- gemini-3.1-pro-preview
+- gemini-3.6-flash
+- gemini-3.7-flash
+- gemini-3.8-flash
+- glm-5.3
+- glm-5.3-flash
+- gpt-5.5
+- gpt-5.6-luna
+- gpt-5.6-sol
+- gpt-5.6-terra
+- gpt-6-astra
+- kimi-k3
+- qwen3.8-max
+device: cuda

@@ -16,3 +16,10 @@ models/
 # Large Phase 3 fine-tuning checkpoints are retained locally, not in Git
 outputs/phase3/full_finetuning/fold_*/best_model/model.safetensors
 
+# Phase 4 Kaggle bundle includes a 286 MB pretrained model; upload as a Kaggle Dataset, not GitHub
+outputs/phase4/kaggle_model_assets/pretrained_model/pytorch_model.bin
+outputs/phase4/kaggle_model_assets/
+outputs/phase4/kaggle_model_assets.zip
+outputs/phase4/final_model/training_embeddings.npy
+outputs/phase4/local_test/submission.parquet
+
