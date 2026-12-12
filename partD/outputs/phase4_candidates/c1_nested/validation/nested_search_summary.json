@@ -1,0 +1,55 @@
+{
+  "objective_metric": "balanced_accuracy",
+  "outer_splits": "original saved StratifiedGroupKFold folds",
+  "inner_splits": "StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42 + outer_fold_number), separately within each outer training partition",
+  "candidates": [
+    1.0,
+    2.0,
+    4.0
+  ],
+  "class_weight": "balanced",
+  "solver": "lbfgs",
+  "max_iter": 5000,
+  "nested_selected_outer_oof": {
+    "accuracy": 0.3768062245276028,
+    "balanced_accuracy": 0.3767064379816058,
+    "macro_f1": 0.37164030136777476
+  },
+  "fixed_C1_outer_oof": {
+    "accuracy": 0.3760652093367914,
+    "balanced_accuracy": 0.37596321153368134,
+    "macro_f1": 0.3697363348358769
+  },
+  "fixed_C4_outer_oof": {
+    "accuracy": 0.37273064097814007,
+    "balanced_accuracy": 0.3726423067362664,
+    "macro_f1": 0.37012886431234193
+  },
+  "nested_minus_fixed": {
+    "accuracy": 0.004075583549462747,
+    "balanced_accuracy": 0.004064131245339386,
+    "macro_f1": 0.0015114370554328294
+  },
+  "fixed_C1_minus_fixed_C4": {
+    "accuracy": 0.003334568358651313,
+    "balanced_accuracy": 0.0033209047974149253,
+    "macro_f1": -0.0003925294764650089
+  },
+  "outer_selected_C": [
+    2.0,
+    2.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "outer_folds_with_convergence_warning_nested": 0,
+  "outer_folds_with_convergence_warning_fixed_C1": 0,
+  "outer_folds_with_convergence_warning_fixed_C4": 0,
+  "fixed_C1_prediction_changes_vs_fixed_C4": 388,
+  "prediction_changes_vs_fixed_C4": 296,
+  "prompt_leakage": false,
+  "test_labels_used": false,
+  "test_rows_read": false,
+  "elapsed_seconds": 210.6115119999995,
+  "interpretation": "Nested group CV estimates the effect of selecting C among these candidates. It is not a Kaggle score; hyperparameter selection still has finite-sample variability."
+}

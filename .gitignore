@@ -1,3 +1,12 @@
-﻿partD/outputs/
+partD/outputs/*
+!partD/outputs/phase4_candidates/
+partD/outputs/phase4_candidates/*
+!partD/outputs/phase4_candidates/c1_nested/
+partD/outputs/phase4_candidates/c1_nested/*
+!partD/outputs/phase4_candidates/c1_nested/CANDIDATE_REPORT.md
+!partD/outputs/phase4_candidates/c1_nested/validation/
+partD/outputs/phase4_candidates/c1_nested/validation/*
+!partD/outputs/phase4_candidates/c1_nested/validation/*.csv
+!partD/outputs/phase4_candidates/c1_nested/validation/*.json
 *.bin
 *.zip

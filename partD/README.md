@@ -41,7 +41,7 @@ Paths in YAML are resolved relative to `partD`, and all random seeds are explici
 
 ## Project layout
 
-`src/data` validates and cleans CSVs; `src/models` contains TF-IDF, Transformer and LoRA building blocks; `src/training` contains repeatable entry points; `src/evaluation` saves metrics and plots; `configs` stores experiment settings; `notebooks` is reserved for exploratory and result-analysis notebooks. Small hardware/optimizer smoke checks are kept separately in `experiments/diagnostics/` and are not part of the normal training workflow.
+`src/data` validates and cleans CSVs; `src/models` contains TF-IDF, Transformer and LoRA building blocks; `src/training` contains repeatable entry points; `src/evaluation` saves metrics and plots; `configs` stores experiment settings; `notebooks` contains exploratory, result-analysis, and Kaggle submission notebooks.
 
 Second-stage entry points are also available:
 
@@ -78,7 +78,7 @@ Results, fold checkpoints/adapters, OOF predictions, plots and logs are stored i
 conda run -n name-that-llm-gpu python -m src.evaluation.phase3_analysis
 ```
 
-The report is `outputs/phase3/PHASE3_REPORT.md`. Frozen embeddings were the best individual method. Equal soft voting scored 0.3861 accuracy / 0.3860 balanced accuracy / 0.3811 Macro F1; weighted voting scored 0.3876 / 0.3875 / 0.3811. Weighted voting and stacking are exploratory because the base OOF predictions were not produced by nested cross-fitting. Full Transformer fine-tuning and LoRA underperformed the frozen embedding classifier in these configurations. No Kaggle test labels were used. Hyperparameter sweeps and Kaggle Internet-Off submission scoring remain deferred; the Phase 4 final all-data fit is complete.
+The report is `outputs/phase3/PHASE3_REPORT.md`. Frozen embeddings were the best individual method. Equal soft voting scored 0.3861 accuracy / 0.3860 balanced accuracy / 0.3811 Macro F1; weighted voting scored 0.3876 / 0.3875 / 0.3811. Weighted voting and stacking are exploratory because the base OOF predictions were not produced by nested cross-fitting. Full Transformer fine-tuning and LoRA underperformed the frozen embedding classifier in these configurations. No Kaggle test labels were used. Broader Transformer and strictly nested ensemble experiments remain deferred; a C=1 classifier candidate and Kaggle submission Notebook are available below.
 
 ## Phase 4 final model and first submission
 
@@ -89,9 +89,26 @@ conda run -n name-that-llm-gpu python -m src.training.train_final_frozen --confi
 conda run -n name-that-llm-gpu python -m src.training.package_phase4_assets
 ```
 
-`outputs/phase4/kaggle_model_assets/` is a standalone offline bundle; its ZIP is `outputs/phase4/kaggle_model_assets.zip`. You can upload that single ZIP file to a Kaggle Dataset and attach it with the competition data; the notebook discovers and safely extracts the archive under `/kaggle/working` if its files are not already unpacked. Run `notebooks/kaggle_submission.ipynb` with Internet Off. The notebook uses local-only Hugging Face loading and writes `/kaggle/working/submission.parquet`. It falls back to CPU if CUDA is unavailable.
+`outputs/phase4/kaggle_model_assets.zip` is the original standalone offline bundle. The redundant extracted copy has been removed. Upload the ZIP to a Kaggle Dataset and attach it with competition data; the notebook discovers and safely extracts it under `/kaggle/working`. Run `notebooks/kaggle_submission.ipynb` with Internet Off. The notebook uses local-only Hugging Face loading and writes `/kaggle/working/submission.parquet`. It falls back to CPU if CUDA is unavailable.
 
-The notebook was executed locally end to end against the repository's three-row `test.csv` preview. Its Parquet output passed schema, ID order, row count, label and read-back checks. This verifies the inference pipeline only; it does not measure hidden-test or competition performance. See `outputs/phase4/PHASE4_REPORT.md` for environment, artifacts and limitations. `pyarrow` is included in `requirements.txt` for Parquet output.
+The notebook was executed locally end to end against the repository's three-row `test.csv` preview. Its temporary Parquet output passed schema, ID order, row count, label and read-back checks, and was removed after validation. This verifies the inference pipeline only; it does not measure hidden-test or competition performance. See `outputs/phase4/PHASE4_REPORT.md` for environment, artifacts and limitations. `pyarrow` is included in `requirements.txt` for Parquet output.
+
+## Phase 4.1 / 4.2 diagnostics (completed)
+
+The diagnostics confirmed that `max_iter=5000` converges in all folds but did not improve grouped validation over the original setting. The scikit-learn 1.6.1 pickle test showed a `predict_proba` compatibility error; the competition notebook uses `predict`, which matched on saved training embeddings. Local CPU/GPU fixture token IDs and predicted classes matched. Actual Kaggle runtime parity was not verified, so these checks do not explain the public score `0.3410`.
+
+The one-off diagnostic notebooks, scripts, local arrays and extracted duplicate model bundles have been removed from the working project because they do not create a competition submission or change the selected candidate. The concise findings remain in this README and the phase notes. The original Phase 4 classifier and submission notebook remain available.
+
+## Phase 4 score candidate: frozen DeBERTa, C=1
+
+The one-off Kaggle runtime diagnostic did not produce a competition score; its files have been removed. A separate C=1 classifier package and Kaggle submission notebook provide a directly submit-able candidate without replacing the original Phase 4 artifacts.
+
+- Nested prompt-grouped validation used the saved five outer folds. Inner folds selected C values `[2, 2, 1, 1, 1]`; the nested selection procedure scored Balanced Accuracy `0.3767` and Macro F1 `0.3716`. Fixed C=4 on those same outer folds scored `0.3726` / `0.3701`.
+- A fixed C=1 classifier on those identical outer folds scored Balanced Accuracy `0.3760` and Macro F1 `0.3697`. Against fixed C=4, Balanced Accuracy improved by `0.0033`, while Macro F1 was lower by `0.0004`. All five C=1 outer fits converged.
+- These are local grouped validation results, not Kaggle scores. The candidate has not been submitted to Kaggle.
+- Candidate files: `notebooks/kaggle_submission_candidate_c1.ipynb`, `src/evaluation/phase4_nested_search.py`, `src/evaluation/package_phase4_c1_candidate.py`, and `outputs/phase4_candidates/c1_nested/` (ZIP, report and nested validation files).
+
+To get an actual score, upload `outputs/phase4_candidates/c1_nested/name_that_llm_frozen_c1_assets.zip` as a Kaggle Dataset, attach it and the competition data to `notebooks/kaggle_submission_candidate_c1.ipynb`, enable GPU if available, then run all cells. It writes `/kaggle/working/submission.parquet`; submit that output as a separate Kaggle submission and compare the public score with the original `0.3410`. The local three-row Parquet check verifies submission format only.
 
 ## Data
 
