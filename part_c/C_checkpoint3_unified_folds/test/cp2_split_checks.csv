@@ -1,0 +1,6 @@
+fold,n_val,n_train,val_prompts,train_prompts,prompt_overlap,val_classes,val_min_per_class,val_max_per_class
+0,539,2160,30,120,0,18,29,30
+1,540,2159,30,120,0,18,30,30
+2,540,2159,30,120,0,18,30,30
+3,540,2159,30,120,0,18,30,30
+4,540,2159,30,120,0,18,30,30

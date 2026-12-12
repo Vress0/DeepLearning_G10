@@ -10,3 +10,7 @@ __pycache__/
 # 超過 GitHub 單檔 100 MB 上限：roberta-base 權重與 Kaggle Dataset 壓縮檔
 *.zip
 *.safetensors
+# Checkpoint 3 重跑的逐篇資料（由競賽資料衍生，含 id 與標籤）
+C_checkpoint3_*/results/**/oof_*
+C_checkpoint3_*/results/**/folds*.csv
+C_checkpoint3_*/cache/

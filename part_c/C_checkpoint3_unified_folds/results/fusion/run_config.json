@@ -1,0 +1,77 @@
+{
+  "date_run": "2026-12-12 17:09:58 +0800",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "n_cpu": 10,
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0",
+    "git_commit": "4ff16de0a987ea3817448fde191b9c3fca1d366a",
+    "git_branch": "feature/part-c-cp3",
+    "stylo_kit": "1.0.0"
+  },
+  "submission_rule_sha256": "b00475beb69d545f652697de6e33bdfcd7802b763e2df1e26b3dfc1a9ce1ea4d",
+  "folds": {
+    "fold_source": "origin/part_a_checkpoint3:part_a/checkpoint3/results/shared_prompt_folds.csv",
+    "fold_file_sha256": "8c6ae79c30ca76a12bd1ecebab1a521299d9469c8e35d517d673a87aefab62aa",
+    "identical_to_git_source": true,
+    "matches_partD_validation_predictions": true,
+    "fold_ids": "0-4 (Part D fold_1..fold_5)",
+    "n_docs": 2699
+  },
+  "embedding": {
+    "path": "C_transformer_fusion/embeddings/roberta_base_meanpool.npy",
+    "sha256": "29e6180d58ef29d90f9061029dfba6e4f290d0a513d3dda122e2a083fcc5f127",
+    "encoder": "roberta-base",
+    "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "reused_cache": true
+  },
+  "head_training": {
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "max_epochs": 200,
+    "patience": 20,
+    "dropout": 0.1,
+    "stylo_hidden": 64,
+    "modality_dropout": 0.0,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "es_splits": 5,
+    "feature_set": "all",
+    "device": "cpu"
+  },
+  "conditions": {
+    "T0_transformer": [
+      "none",
+      null
+    ],
+    "T1_transformer_stylo122": [
+      "concat",
+      "all"
+    ],
+    "T2_transformer_stylo94": [
+      "concat",
+      "cp1"
+    ]
+  },
+  "early_stopping": "stylo_kit.cv.iter_fold_splits: first split of GroupKFold(5, shuffle=True, random_state=42) inside outer train",
+  "leakage": {
+    "L2_featurizer_train_only_and_disjoint_splits": true,
+    "L5_permuted_label_BA": {
+      "T0_transformer": 0.0573,
+      "T1_transformer_stylo122": 0.0565
+    }
+  },
+  "n_boot": 2000,
+  "runtime_sec": {
+    "heads": 31.360979318618774,
+    "total": 110.190838098526
+  },
+  "smoke": false
+}

@@ -1,0 +1,15 @@
+embedding 快取 SHA-256 相符 ✔；文體特徵 (2699, 122)，與 CP2 最大差異 0.0e+00
+fold 0: T0_transformer=0.3409  T1_transformer_stylo122=0.3780  T2_transformer_stylo94=0.3706（6 秒）
+fold 1: T0_transformer=0.3278  T1_transformer_stylo122=0.4037  T2_transformer_stylo94=0.4037（6 秒）
+fold 2: T0_transformer=0.3130  T1_transformer_stylo122=0.3870  T2_transformer_stylo94=0.3981（5 秒）
+fold 3: T0_transformer=0.3093  T1_transformer_stylo122=0.3648  T2_transformer_stylo94=0.3685（6 秒）
+fold 4: T0_transformer=0.3278  T1_transformer_stylo122=0.3944  T2_transformer_stylo94=0.3852（8 秒）
+L5 標籤打亂 BA：{'T0_transformer': 0.0573, 'T1_transformer_stylo122': 0.0565}（13 秒）
+                         ba_mean  ba_std  oof_ba  dBA_vs_T0_pp
+key                                                           
+T0_transformer            0.3237  0.0128  0.3237        0.0000
+T1_transformer_stylo122   0.3856  0.0150  0.3856        6.1865
+T2_transformer_stylo94    0.3852  0.0158  0.3853        6.1507
+E2                        0.3197  0.0205  0.3197       -0.4074
+E4                        0.3756  0.0206  0.3756        5.1865
+完成，總時間 110 秒
