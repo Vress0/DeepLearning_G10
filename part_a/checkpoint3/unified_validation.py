@@ -42,7 +42,7 @@ def main():
     df=pd.read_csv(x.data,dtype={"id":str,"prompt_id":str}).sort_values("id").reset_index(drop=True)
     assert len(df)==2699 and df.id.is_unique and df.prompt_id.nunique()==150 and df.model.nunique()==18
     assert df[["id","prompt_id","text","model"]].notna().all().all()
-    a=pd.read_csv(x.repo/"part_a_validation/results/fold_assignments.csv",dtype={"id":str,"prompt_id":str}).sort_values("id").reset_index(drop=True)
+    a=pd.read_csv(x.repo/"part_a/checkpoint2/results/fold_assignments.csv",dtype={"id":str,"prompt_id":str}).sort_values("id").reset_index(drop=True)
     d=read_d(x.repo,"full_finetuning"); l=read_d(x.repo,"lora_final")
     assert d.equals(l), "D Full Fine-tuning and LoRA use inconsistent folds"
     assert df[["id","prompt_id","model"]].equals(d[["id","prompt_id","model"]])

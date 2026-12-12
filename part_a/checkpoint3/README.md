@@ -30,7 +30,7 @@
 解壓縮後將 part_a_validation/checkpoint3 加入原 repo（不覆蓋 CP2）；從 repo 根目錄執行：
 
 ```bash
-python part_a_validation/checkpoint3/unified_validation.py --repo . --data /path/to/train.csv
+python part_a/checkpoint3/unified_validation.py --repo . --data /path/to/train.csv
 ```
 
 其他模型直接讀取共同表，以 prompt_id 對應每篇資料，fold 0–4 依次作為 validation，其餘折訓練。不要再次呼叫 splitter 生成新分折；注意若程式以 1–5 顯示，需明確加一並保持對應。重新核對 C 的逐篇實際 fold ID 後再更新全組比較數據。以上檔案尚未推送 GitHub。
