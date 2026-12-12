@@ -22,7 +22,7 @@
 | [checkpoint2](./checkpoint2/) | 驗證策略研究與基準模型實驗 |
 | [checkpoint3](./checkpoint3/) | 統一 Fold 後的基準模型重新驗證 |
 | [final_summary](./checkpoint3/final_summary/) | 全組 Fold 核對、實驗結果彙整與程式碼 |
-| [presentation](./checkpoint3/presentation/) | Checkpoint 3 簡報 |
+| [presentation](./presentation/) | Checkpoint 3 簡報 |
 
 ## 3. 主要程式碼
 
