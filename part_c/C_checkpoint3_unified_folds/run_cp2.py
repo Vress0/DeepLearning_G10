@@ -49,12 +49,12 @@ COMPARISONS = [
 def main():
     rule_sha = C.require_rule()
     t_start = time.time()
-    OUT.mkdir(parents=True, exist_ok=True); C.CACHE.mkdir(parents=True, exist_ok=True); C.TEST.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True); C.CACHE.mkdir(parents=True, exist_ok=True)
     df = C.load_train()
     texts, y, groups = df.text.to_numpy(), df.model.to_numpy(), df.prompt_id.to_numpy()
     assert set(y) == set(XP.MODEL_ORDER)
     fold, fold_info = C.load_unified_folds(df)
-    pd.DataFrame(fold_info["per_fold"]).to_csv(C.TEST / "cp2_split_checks.csv", index=False)
+    pd.DataFrame(fold_info["per_fold"]).to_csv(OUT / "split_checks.csv", index=False)
     pd.DataFrame({"id": df.id, "prompt_id": groups, "fold": fold}).to_csv(C.CACHE / "fold_rows.csv", index=False)
     print("fold 檢查通過：", {k: v for k, v in fold_info.items() if k != "per_fold"}, flush=True)
 

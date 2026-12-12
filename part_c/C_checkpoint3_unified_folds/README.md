@@ -72,7 +72,7 @@ part_c/C_transformer_fusion/.venv/bin/python   part_c/C_checkpoint3_unified_fold
 | `decide_submission.py` | 依規則機械式判定提交模型 → `results/submission_decision.json` |
 | `compare_old_new.py` | 新舊 fold 對照 → `results/old_vs_new_*.csv`、`figures/fig01_old_vs_new_ba.png` |
 | `fold_source/shared_prompt_folds.csv` | 外層 fold（150 個 prompt → fold 0–4；不含原文與標籤） |
-| `results/cp2`、`results/fusion`、`results/stacking` | 各折分數、彙整、比較（含 bootstrap CI 與 verdict）、混淆矩陣、各類召回率、`run_config.json` |
-| `test/` | 自動檢查紀錄：fold 檢查（`cp2_split_checks`、`fusion_split_hook_log`）、洩漏檢查（`fusion_leakage_L5_permuted_labels` 標籤打亂、`stacking_leakage_K2_fit_trace`） |
+| `results/cp2`、`results/fusion`、`results/stacking` | 各折分數、彙整、比較（含 bootstrap CI 與 verdict）、混淆矩陣、各類召回率、fold 檢查與洩漏檢查、`run_config.json` |
+| `test/` | 沒有人會讀、刪掉也不影響的細節檔（各 seed 分數、S4 權重掃描、S5 的 C 選擇、每折 meta 決策、錯誤結構）；程式不會讀取 |
 | `logs/` | 各 runner 的執行輸出 |
 | `cache/` | 逐篇 fold、OOF 預測與機率（由競賽資料衍生，含 id 與標籤；已列入 `.gitignore`，**請勿上傳**） |

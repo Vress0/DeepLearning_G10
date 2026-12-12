@@ -106,10 +106,10 @@ def main():
         info["fold"] = k; INFOS.append(info)
     pd.DataFrame([{"fold": i["fold"], "w_S1_S4": i["w_S1"], "meta_C_S5": i["meta_C"], "meta_train_ba_S1": i["meta_train_ba_S1"],
                    "meta_train_ba_S2": i["meta_train_ba_S2"], "meta_train_ba_S3": i["meta_train_ba_S3"],
-                   "meta_train_rows": len(i["meta_train_rows"])} for i in INFOS]).to_csv(OUT / "meta_decisions_per_fold.csv", index=False)
-    pd.concat([i["w_scan"].assign(fold=i["fold"]) for i in INFOS]).to_csv(OUT / "S4_weight_scan_meta_train.csv", index=False)
+                   "meta_train_rows": len(i["meta_train_rows"])} for i in INFOS]).to_csv(C.TEST / "stacking_meta_decisions_per_fold.csv", index=False)
+    pd.concat([i["w_scan"].assign(fold=i["fold"]) for i in INFOS]).to_csv(C.TEST / "stacking_S4_weight_scan_meta_train.csv", index=False)
     pd.DataFrame([{"fold": i["fold"], **{f"C={c}": v for c, v in i["meta_cv"].items()}} for i in INFOS]).to_csv(
-        OUT / "S5_meta_C_cv.csv", index=False)
+        C.TEST / "stacking_S5_meta_C_cv.csv", index=False)
 
     # ---- 分數 ----
     ft = RC.fold_table(); ft.to_csv(OUT / "fold_metrics.csv", index=False, encoding="utf-8-sig")
@@ -146,7 +146,7 @@ def main():
     pd.DataFrame([{"method": m, "agree_with_S1": float((RC.oof(m) == RC.oof("S1_tfidf_stylo")).mean()),
                    "agree_with_S2": float((RC.oof(m) == RC.oof("S2_roberta_stylo")).mean()),
                    "within_provider_error_share": np.mean([PROVIDER[a] == PROVIDER[b] for a, b in zip(y, RC.oof(m)) if a != b])}
-                  for m in METHODS]).to_csv(OUT / "error_structure.csv", index=False)
+                  for m in METHODS]).to_csv(C.TEST / "stacking_error_structure.csv", index=False)
 
     # ---- 洩漏檢查 K2（每次 fit 的列）、K3（meta-train 不含外層驗證）----
     k2 = []
@@ -158,7 +158,7 @@ def main():
                            "fit_rows_in_outer_val": int(np.isin(lg["fit_rows"], va).sum()),
                            "pred_prompts_seen_in_fit": len(set(groups[lg["pred_rows"]]) & set(groups[lg["fit_rows"]])),
                            "inner_pred_rows_outside_outer_train": int((~np.isin(lg["pred_rows"], r["train_idx"])).sum()) if i > 0 else 0})
-    k2 = pd.DataFrame(k2); k2.to_csv(C.TEST / "stacking_leakage_K2_fit_trace.csv", index=False)
+    k2 = pd.DataFrame(k2); k2.to_csv(OUT / "leakage_K2_fit_trace.csv", index=False)
     ok_k2 = bool((k2[["fit_rows_in_outer_val", "pred_prompts_seen_in_fit", "inner_pred_rows_outside_outer_train"]] == 0).all().all())
     ok_k3 = all(not np.isin(i["meta_train_rows"], A[i["fold"]]["val_idx"]).any() for i in INFOS)
     assert ok_k2 and ok_k3

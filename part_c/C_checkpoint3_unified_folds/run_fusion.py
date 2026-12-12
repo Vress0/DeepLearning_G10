@@ -80,11 +80,11 @@ def main():
     t0 = time.time()
     RC = TF.run_conditions(EMB, RAW, y, groups, fold, CFG, TF.CONDITIONS, split_hook=hook)
     t_heads = time.time() - t0
-    pd.DataFrame(HOOK).to_csv(C.TEST / "fusion_split_hook_log.csv", index=False)
+    pd.DataFrame(HOOK).to_csv(OUT / "split_hook_log.csv", index=False)
     assert len(HOOK) == 5
 
     ens = RC.fold_table("ensemble")
-    pd.DataFrame(RC.rows).to_csv(OUT / "fold_metrics_all_seeds.csv", index=False)
+    pd.DataFrame(RC.rows).to_csv(C.TEST / "fusion_fold_metrics_all_seeds.csv", index=False)
     ens.to_csv(OUT / "fold_metrics_ensemble.csv", index=False)
 
     C.CACHE.mkdir(parents=True, exist_ok=True)
@@ -116,7 +116,7 @@ def main():
     perf.to_csv(OUT / "performance_summary.csv", encoding="utf-8-sig")
     seed_tbl = pd.DataFrame(RC.rows)
     seed_tbl = seed_tbl[seed_tbl.seed.astype(str) != "ensemble"].groupby("condition").balanced_accuracy.agg(["mean", "std", "min", "max"])
-    seed_tbl.to_csv(OUT / "seed_variation.csv")
+    seed_tbl.to_csv(C.TEST / "fusion_seed_variation.csv")
 
     cmp = []
     for a, b, lab, kind in COMP:
@@ -137,7 +137,7 @@ def main():
     y_perm = np.random.default_rng(2026).permutation(y)
     RC_perm = TF.run_conditions(EMB, RAW, y_perm, groups, fold, CFG,
                                 {k: TF.CONDITIONS[k] for k in ["T0_transformer", "T1_transformer_stylo122"]}, log=lambda *_: None)
-    perm = RC_perm.fold_table("ensemble"); perm.to_csv(C.TEST / "fusion_leakage_L5_permuted_labels.csv", index=False)
+    perm = RC_perm.fold_table("ensemble"); perm.to_csv(OUT / "leakage_L5_permuted_labels.csv", index=False)
     perm_mean = perm.groupby("condition").balanced_accuracy.mean().round(4).to_dict()
     if not SMOKE:
         assert all(v < 1 / 18 + 0.03 for v in perm_mean.values()), perm_mean

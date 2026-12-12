@@ -44,7 +44,7 @@ _SMOKE_DIR = os.environ.get("CP3_SMOKE_DIR")
 RESULTS = Path(_SMOKE_DIR) / "results" if _SMOKE_DIR else CP3 / "results"
 CACHE = Path(_SMOKE_DIR) / "cache" if _SMOKE_DIR else CP3 / "cache"   # 逐篇資料（含 id、標籤、預測）；已列入 .gitignore
 FIGURES = RESULTS.parent / "figures"
-TEST = RESULTS.parent / "test"   # 自動檢查紀錄（fold 檢查、洩漏檢查）
+TEST = RESULTS.parent / "test"   # 沒有人會讀、刪掉也不影響的細節檔
 
 N_BOOT = 2000
 
