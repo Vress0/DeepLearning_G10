@@ -8,7 +8,7 @@
 - D 折次編號使用 0–4，對應資料夾 fold_1–fold_5。
 - A、D 的 ID、prompt_id、真實 model 標籤共 2699 筆完全一致，150 個 prompt 各只分配到一折。
 - 共同表：results/shared_prompt_folds.csv（150 筆；僅 prompt_id 和 fold，不附原文及標籤）。
-- C 尚待重新執行並提供實際折次，**不應宣稱全組均已統一**。
+- C 已完成統一 Fold 的重新實驗，並透過共同分折表及執行紀錄完成一致性核對。詳細結果請參閱 [最終彙整報告](./final_summary/README.md)。
 
 ## 重跑結果
 
@@ -27,10 +27,10 @@
 
 ## 重現
 
-解壓縮後將 part_a_validation/checkpoint3 加入原 repo（不覆蓋 CP2）；從 repo 根目錄執行：
+從 repo 根目錄執行：
 
 ```bash
 python part_a/checkpoint3/unified_validation.py --repo . --data /path/to/train.csv
 ```
 
-其他模型直接讀取共同表，以 prompt_id 對應每篇資料，fold 0–4 依次作為 validation，其餘折訓練。不要再次呼叫 splitter 生成新分折；注意若程式以 1–5 顯示，需明確加一並保持對應。重新核對 C 的逐篇實際 fold ID 後再更新全組比較數據。以上檔案尚未推送 GitHub。
+其他模型直接讀取共同表，以 prompt_id 對應每篇資料，fold 0–4 依次作為 validation，其餘折訓練。不要再次呼叫 splitter 生成新分折；注意若程式以 1–5 顯示，需明確加一並保持對應。

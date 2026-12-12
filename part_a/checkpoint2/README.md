@@ -1,5 +1,9 @@
 # A｜競賽研究與驗證策略
 
+> 注意：本資料夾保留 Checkpoint 2 的歷史研究成果。
+> Checkpoint 3 起，全組統一採用 Part D 的 StratifiedGroupKFold 固定折次。
+> 最新驗證策略與實驗結果請參閱 [Checkpoint 3](../checkpoint3/README.md)。
+
 Name That LLM · DeepLearning_G10 · Checkpoint 2
 
 ## 研究目標

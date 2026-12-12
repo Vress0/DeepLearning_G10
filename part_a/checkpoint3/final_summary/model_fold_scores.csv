@@ -1,0 +1,106 @@
+﻿part,experiment,fold,balanced_accuracy,macro_f1,source_file,source_row
+A,A-CP3,0,0.292848020434227,0.267411527400647,part_a/checkpoint3/results/fold_scores.csv,A-CP3
+A,A-CP3,1,0.32037037037037,0.299254278022251,part_a/checkpoint3/results/fold_scores.csv,A-CP3
+A,A-CP3,2,0.288888888888889,0.283634867322586,part_a/checkpoint3/results/fold_scores.csv,A-CP3
+A,A-CP3,3,0.309259259259259,0.289836704093808,part_a/checkpoint3/results/fold_scores.csv,A-CP3
+A,A-CP3,4,0.32037037037037,0.306679838167161,part_a/checkpoint3/results/fold_scores.csv,A-CP3
+C,E1,0,0.263154533844189,0.250553231657575,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E1
+C,E1,1,0.288888888888889,0.275471805784677,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E1
+C,E1,2,0.296296296296296,0.287719640246282,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E1
+C,E1,3,0.274074074074074,0.26875055521132,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E1
+C,E1,4,0.287037037037037,0.277255890084333,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E1
+C,E2,0,0.320498084291188,0.302553344902491,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E2
+C,E2,1,0.344444444444444,0.331812879970337,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E2
+C,E2,2,0.288888888888889,0.288749316913497,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E2
+C,E2,3,0.314814814814815,0.302993200115738,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E2
+C,E2,4,0.32962962962963,0.321528403088018,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E2
+C,E3,0,0.331928480204342,0.320806989694748,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E3
+C,E3,1,0.342592592592593,0.325703699987586,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E3
+C,E3,2,0.32962962962963,0.320999761058589,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E3
+C,E3,3,0.325925925925926,0.321579831669854,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E3
+C,E3,4,0.333333333333333,0.318782217750495,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E3
+C,E4,0,0.359450830140485,0.347240302655681,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E4
+C,E4,1,0.366666666666667,0.361902850907907,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E4
+C,E4,2,0.357407407407407,0.353361315295242,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E4
+C,E4,3,0.390740740740741,0.380495042835442,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E4
+C,E4,4,0.403703703703704,0.388924639787951,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E4
+C,E5a,0,0.368837803320562,0.353769206313779,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E5a
+C,E5a,1,0.366666666666667,0.349634983516725,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E5a
+C,E5a,2,0.362962962962963,0.354824744429263,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E5a
+C,E5a,3,0.348148148148148,0.332282489173493,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E5a
+C,E5a,4,0.387037037037037,0.373014878462884,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E5a
+C,E5b,0,0.30581098339719,0.293399115658501,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E5b
+C,E5b,1,0.346296296296296,0.335071465058361,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E5b
+C,E5b,2,0.3,0.292642575005331,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E5b
+C,E5b,3,0.324074074074074,0.318085579076136,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E5b
+C,E5b,4,0.342592592592593,0.340322191540162,part_c/C_checkpoint3_unified_folds/results/cp2/fold_metrics.csv,E5b
+C,T0,0,0.340868454661558,0.327881606507066,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T0_transformer
+C,T0,1,0.327777777777778,0.312640761818134,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T0_transformer
+C,T0,2,0.312962962962963,0.299923281560822,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T0_transformer
+C,T0,3,0.309259259259259,0.302248988343823,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T0_transformer
+C,T0,4,0.327777777777778,0.316477690792155,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T0_transformer
+C,T1,0,0.377969348659004,0.365510790052489,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T1_transformer_stylo122
+C,T1,1,0.403703703703704,0.390247274608199,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T1_transformer_stylo122
+C,T1,2,0.387037037037037,0.380284564986671,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T1_transformer_stylo122
+C,T1,3,0.364814814814815,0.353780130659106,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T1_transformer_stylo122
+C,T1,4,0.394444444444444,0.38681737559849,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T1_transformer_stylo122
+C,T2,0,0.370625798212005,0.363854897333713,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T2_transformer_stylo94
+C,T2,1,0.403703703703704,0.388214826237469,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T2_transformer_stylo94
+C,T2,2,0.398148148148148,0.392011022059734,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T2_transformer_stylo94
+C,T2,3,0.368518518518518,0.362495771755724,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T2_transformer_stylo94
+C,T2,4,0.385185185185185,0.376711150384977,part_c/C_checkpoint3_unified_folds/results/fusion/fold_metrics_ensemble.csv,T2_transformer_stylo94
+C,S3,0,0.374329501915709,0.362157750854043,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S3_soft_vote
+C,S3,1,0.385185185185185,0.374768860974627,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S3_soft_vote
+C,S3,2,0.375925925925926,0.369060978491423,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S3_soft_vote
+C,S3,3,0.392592592592593,0.381890824066434,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S3_soft_vote
+C,S3,4,0.398148148148148,0.381654538543924,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S3_soft_vote
+C,S4,0,0.378097062579821,0.367575925292545,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S4_weighted_vote
+C,S4,1,0.4,0.38735801024266,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S4_weighted_vote
+C,S4,2,0.394444444444444,0.388159199378945,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S4_weighted_vote
+C,S4,3,0.387037037037037,0.375910626821215,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S4_weighted_vote
+C,S4,4,0.398148148148148,0.381654538543924,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S4_weighted_vote
+C,S5,0,0.374521072796935,0.360319158348831,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S5_stacking_lr
+C,S5,1,0.405555555555556,0.391383499069096,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S5_stacking_lr
+C,S5,2,0.366666666666667,0.357174974461619,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S5_stacking_lr
+C,S5,3,0.374074074074074,0.354788490799316,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S5_stacking_lr
+C,S5,4,0.392592592592593,0.376492827314949,part_c/C_checkpoint3_unified_folds/results/stacking/fold_metrics.csv,S5_stacking_lr
+D,D1,0,0.289080459770115,0.27123944413572,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,TF-IDF + Logistic Regression
+D,D1,1,0.337037037037037,0.326814272767306,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,TF-IDF + Logistic Regression
+D,D1,2,0.3,0.296529959755567,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,TF-IDF + Logistic Regression
+D,D1,3,0.318518518518518,0.309098651055712,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,TF-IDF + Logistic Regression
+D,D1,4,0.324074074074074,0.313115576054473,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,TF-IDF + Logistic Regression
+D,D2,0,0.392911877394636,0.391015355063538,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,Frozen DeBERTa + Logistic Regression
+D,D2,1,0.368518518518519,0.366460358678391,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,Frozen DeBERTa + Logistic Regression
+D,D2,2,0.375925925925926,0.373071836148688,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,Frozen DeBERTa + Logistic Regression
+D,D2,3,0.355555555555556,0.353557788675761,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,Frozen DeBERTa + Logistic Regression
+D,D2,4,0.364814814814815,0.359128315827656,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,Frozen DeBERTa + Logistic Regression
+D,D3,0,0.233716475095785,0.190313341506282,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,DeBERTa Full Fine-tuning
+D,D3,1,0.227777777777778,0.180752720022891,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,DeBERTa Full Fine-tuning
+D,D3,2,0.216666666666667,0.159355427702603,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,DeBERTa Full Fine-tuning
+D,D3,3,0.218518518518519,0.180752882173809,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,DeBERTa Full Fine-tuning
+D,D3,4,0.216666666666667,0.156574404036476,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,DeBERTa Full Fine-tuning
+D,D4,0,0.157407407407407,0.0889349693012494,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,DeBERTa LoRA (final)
+D,D4,1,0.15,0.0825457498562508,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,DeBERTa LoRA (final)
+D,D4,2,0.122222222222222,0.0674423233592986,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,DeBERTa LoRA (final)
+D,D4,3,0.140740740740741,0.0940262400537892,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,DeBERTa LoRA (final)
+D,D4,4,0.122222222222222,0.0800983886241683,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,DeBERTa LoRA (final)
+D,D5,0,0.0555555555555556,0.00567292644757434,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,LoRA initial LR diagnostic
+D,D5,1,0.0555555555555556,0.00584795321637427,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,LoRA initial LR diagnostic
+D,D5,2,0.0555555555555556,0.00586854460093897,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,LoRA initial LR diagnostic
+D,D5,3,0.0648148148148148,0.0133327124852549,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,LoRA initial LR diagnostic
+D,D5,4,0.0555555555555556,0.00584795321637427,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,LoRA initial LR diagnostic
+D,D6,0,0.394763729246488,0.390717316658847,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,soft_vote_equal
+D,D6,1,0.390740740740741,0.388937642058733,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,soft_vote_equal
+D,D6,2,0.383333333333333,0.37886363524902,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,soft_vote_equal
+D,D6,3,0.383333333333333,0.376590953772599,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,soft_vote_equal
+D,D6,4,0.377777777777778,0.368575606929604,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,soft_vote_equal
+D,D7,0,0.398467432950192,0.393801034125821,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,weighted_vote_group_cv
+D,D7,1,0.392592592592593,0.387326100488047,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,weighted_vote_group_cv
+D,D7,2,0.388888888888889,0.381959914796642,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,weighted_vote_group_cv
+D,D7,3,0.375925925925926,0.37066499122399,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,weighted_vote_group_cv
+D,D7,4,0.381481481481481,0.371010979408854,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,weighted_vote_group_cv
+D,D8,0,0.398212005108557,0.389576546988365,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,stacking_group_oof
+D,D8,1,0.385185185185185,0.379824010159045,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,stacking_group_oof
+D,D8,2,0.368518518518518,0.36228133036822,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,stacking_group_oof
+D,D8,3,0.372222222222222,0.364075555715318,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,stacking_group_oof
+D,D8,4,0.383333333333333,0.366972369012698,partD/outputs/phase3/comparison/final/fold_comparison_all.csv,stacking_group_oof

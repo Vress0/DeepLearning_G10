@@ -1,0 +1,12 @@
+﻿check,evidence_type,scope,result,status,evidence
+A 與 C 共用表,直接比對檔案內容（LF 正規化）,150 個 prompt,150/150,通過,SHA-256 8c6ae79c30ca76a12bd1ecebab1a521299d9469c8e35d517d673a87aefab62aa
+共同表與 D Full Fine-tuning,直接逐篇比對,2699 篇,2699/2699,通過,D full_finetuning/fold_1–5/validation_predictions.csv
+共同表與 D LoRA final,直接逐篇比對,2699 篇,2699/2699,通過,D lora_final/fold_1–5/validation_predictions.csv
+D Full Fine-tuning 與 LoRA final,直接逐篇比對,2699 個文章 ID,2699/2699,通過,ID、prompt、真實標籤、fold
+A CP2 與 D 資料身分,直接逐篇比對,2699 篇,2699/2699,通過,ID、prompt、真實標籤；不要求 CP2 舊 fold 相同
+A CP3 實際使用折次,原始執行紀錄,2699 篇,2699/2699（紀錄）,通過（依紀錄）,A audit.json；未獨立重跑訓練
+C CP2 特徵工程,執行紀錄、共同表,2699 篇,2699/2699（紀錄）,通過（依紀錄）,C results/cp2/run_config.json；逐篇 cache 未上傳
+C Fusion,執行紀錄、共同表,2699 篇,2699/2699（紀錄）,通過（依紀錄）,C results/fusion/run_config.json；逐篇 cache 未上傳
+C Stacking,執行紀錄、共同表,2699 篇,2699/2699（紀錄）,通過（依紀錄）,C results/stacking/run_config.json；逐篇 cache 未上傳
+D Baseline / Frozen / Ensemble,原研究報告及分析流程,2699 篇,未獨立逐篇核對,依報告採用相同折次,PHASE3_REPORT.md；baseline fold_assignments.csv 未在來源快照追蹤
+A/C 每折資料分布,直接核對 split_checks.csv 與 D 計算值,5 折,5/5,通過,每折 30 個驗證 prompt、120 個訓練 prompt，重疊 0
