@@ -1,0 +1,21 @@
+{
+  "source": "Part D actual validation_predictions.csv; Full Fine-tuning and LoRA final",
+  "fold_ids": "0–4",
+  "samples": 2699,
+  "prompts": 150,
+  "classes": 18,
+  "matched_ids": 2699,
+  "matched_d_fold_ids": 2699,
+  "prompt_overlap_per_fold": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sklearn_version": "1.8.0",
+  "seed": 42,
+  "cp2_original_preserved": true,
+  "c_status": "not_verified",
+  "model": "Part A CP2 TF-IDF + LR"
+}
