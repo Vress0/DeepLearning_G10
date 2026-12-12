@@ -41,7 +41,7 @@ Paths in YAML are resolved relative to `partD`, and all random seeds are explici
 
 ## Project layout
 
-`src/data` validates and cleans CSVs; `src/models` contains TF-IDF, Transformer and LoRA building blocks; `src/training` contains repeatable entry points; `src/evaluation` saves metrics and plots; `configs` stores experiment settings; `notebooks` is reserved for exploratory and result-analysis notebooks.
+`src/data` validates and cleans CSVs; `src/models` contains TF-IDF, Transformer and LoRA building blocks; `src/training` contains repeatable entry points; `src/evaluation` saves metrics and plots; `configs` stores experiment settings; `notebooks` is reserved for exploratory and result-analysis notebooks. Small hardware/optimizer smoke checks are kept separately in `experiments/diagnostics/` and are not part of the normal training workflow.
 
 Second-stage entry points are also available:
 
