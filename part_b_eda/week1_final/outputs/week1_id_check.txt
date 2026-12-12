@@ -1,0 +1,39 @@
+[PASS] A 筆數與 2,699 的差距，異常數 0
+[PASS] A 缺失或空白，異常數 0
+[PASS] A 重複 ID，異常數 0
+[PASS] A 缺少 ID，異常數 0
+[PASS] A 多出 ID，異常數 0
+[PASS] B 缺失或空白，異常數 0
+[PASS] B 重複 ID，異常數 0
+[PASS] B 缺少 ID，異常數 0
+[PASS] B 多出 ID，異常數 0
+[PASS] B prompt_id，異常數 0
+[PASS] B model，異常數 0
+[PASS] C 缺失或空白，異常數 0
+[PASS] C 重複 ID，異常數 0
+[PASS] C 缺少 ID，異常數 0
+[PASS] C 多出 ID，異常數 0
+[PASS] D 缺失或空白，異常數 0
+[PASS] D 重複 ID，異常數 0
+[PASS] D 缺少 ID，異常數 0
+[PASS] D 多出 ID，異常數 0
+[PASS] D prompt_id，異常數 0
+[PASS] D model，異常數 0
+[PASS] 原文 缺失或空白，異常數 0
+[PASS] 原文 重複 ID，異常數 0
+[PASS] 原文 缺少 ID，異常數 0
+[PASS] 原文 多出 ID，異常數 0
+[PASS] 原文 prompt_id，異常數 0
+[PASS] 原文 model，異常數 0
+[PASS] C 定義應有 122 個不同特徵，異常數 0
+[PASS] C 缺少欄位，異常數 0
+[PASS] C 多出欄位，異常數 0
+C 欄位順序與定義檔一致
+[PASS] C 非數值，異常數 0
+[PASS] C 無限值，異常數 0
+[PASS] B 長度非正整數，異常數 0
+[PASS] B 單字數重算，異常數 0
+[PASS] C 單字數重算，異常數 0
+[PASS] B 字元數重算，異常數 0
+[PASS] C 字元數重算，異常數 0
+共 2,699 篇，字元數差異 0 篇，單字數差異 1,147 篇（42.50%）。

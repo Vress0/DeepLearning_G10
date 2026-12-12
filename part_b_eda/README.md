@@ -1,56 +1,33 @@
-# B：基礎 EDA 與長度特徵
+# B 組員的資料分析與跨組核對
 
-B 部分：資料分析與長度特徵交付
+## 執行方式
 
-資料來源：
-Kaggle Name That LLM 的 train.csv
-https://www.kaggle.com/competitions/name-that-llm/data
+以下指令從 part_b_eda 目錄執行。原開發環境使用 Python 3.13.3，套件版本記錄在 requirements.txt。請將 [Kaggle Name That LLM](https://www.kaggle.com/competitions/name-that-llm/data) 的 train.csv 放在 eda.py 旁。
 
-執行方式：
-將 eda.py 與 train.csv 放在同一資料夾。
-安裝 pandas、matplotlib、seaborn 後，執行 python eda.py。
-輸出檔案位於 outputs 資料夾。
+    python -m pip install -r requirements.txt
+    python eda.py
 
-特徵定義：
-word_count：len(text.split())，以空白切分估計單字數。
-char_count：len(text)，包含空白、標點與換行。
-兩者都不等於模型 tokenizer 的 token 數。
+程式會更新 outputs 下的五張圖、模型與題目分布、整體與各模型長度統計、checkpoint2_validation.txt 及長度特徵 CSV。若驗證失敗，請先檢查報告，避免誤用先前產生的特徵。
 
-資料處理：
-保留原始文字，未移除標點或統一格式。
-未因文章長度極端而刪除資料。
-p002 缺少 claude-fable-5 的回答，不人工補造文章。
+## Checkpoint 3 第一週
 
-欄位用途：
-id：文章對應鍵，合併其他特徵時使用。
-prompt_id：供依題目分組驗證使用。
-model：分類標籤。
-word_count、char_count：候選數值特徵。
+將下列組員提供的檔案放進 week1_final。這次提交未包含這些輸入資料。
 
-交接注意：
-請以 id 合併其他特徵，不要只假設資料列順序相同。
-id、prompt_id 與 model 不應當作文字分類模型的輸入特徵。
-若需要標準化，應只在每折訓練資料上擬合，再套用至驗證資料。
-本交付僅含訓練集特徵；測試文字需使用相同定義計算。
-目前未驗證加入長度特徵是否改善分類效果。
+- A 的 fold_assignments.csv 提供比對基準。
+- C 的 raw_stylo_features.csv 與 feature_definitions_cp2.csv 提供文體特徵和欄位定義。
+- D 的 oof_predictions.csv 使用全量微調折外預測，須含 id、prompt_id 及 true_model。
 
-## 從儲存庫執行
+先將本次 EDA 產生的特徵複製到驗證資料夾，再執行核對。下列指令適用於 macOS 和 Linux。
 
-將競賽的 train.csv 放在 part_b_eda/，與 eda.py 同層。從儲存庫根目錄執行：
+    mkdir -p week1_final/outputs
+    cp outputs/checkpoint2_length_features.csv week1_final/outputs/
+    python week1_final/check_ids.py
 
-    python -m pip install -r part_b_eda/requirements.txt
-    python part_b_eda/eda.py
+最新報告寫入 week1_final/outputs/week1_id_check.txt。程式遇到第一項異常就停止，修正後請重新執行。
 
-結果位於 part_b_eda/outputs/。已提交的 CSV 與驗證紀錄為本次 Checkpoint 2 的輸出快照，重新執行會更新這些結果並產生圖表。原始資料需自行從競賽下載。
+## 如何解讀結果
 
-## 交付檔案
-
-- eda.py：EDA、繪圖、特徵計算與驗證。
-- outputs/checkpoint2_length_features.csv：2,699 筆訓練資料的長度特徵。
-- outputs/checkpoint2_validation.txt：原始執行產生的 8 項 PASS 紀錄。
-- outputs/length_summary.csv：整體長度統計。
-- outputs/model_length_summary.csv：各模型單字數統計。
-
-## 上傳前核對
-
-已檢查 Python 語法、特徵筆數、ID 唯一性、缺失值、正整數長度及兩份統計摘要的一致性。本次上傳檢查未提供原始 train.csv，因此未重新執行完整 EDA 或獨立重算原始文字長度。
+- 2,699 個文章 ID 全部對齊。B、D 和原文的題號與真實標籤均與 A 一致。C 沒有這兩欄，核對範圍為 ID、122 個特徵的欄位及數值完整性。程式沒有檢查分折配置或評估預測準確率。
+- B 的 word_count 依空白切分，C 的 n_words 以正規表示式辨識單字。兩者都能從原文重現，1,147 篇（42.50%）的單字數不同。例如 it—no 在 B 計為一個單字，在 C 計為兩個。兩者均不同於模型的 token 計數方式。
+- char_count 與 n_chars 包含空白與標點，逐篇一致。保留原文與極端長度樣本，未補造 p002 缺少的 claude-fable-5 回答。
+- 合併資料請用 id 對齊。id、prompt_id 與 model 分別用於識別、分組與標籤，勿當作分類輸入。若需標準化，只用每折訓練資料擬合。測試集沿用訓練集的特徵定義。長度特徵的分類效益仍需實驗驗證。
