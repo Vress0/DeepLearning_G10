@@ -35,5 +35,28 @@ No GPU training jobs remain active. Do not duplicate completed runs without a ne
 ## Deferred experiments
 
 - Hyperparameter sweeps (batch sizes and epoch counts).
-- Final all-data model retraining and Kaggle submission scoring.
+- Kaggle Internet-Off execution and official submission scoring (final all-data model fit is complete).
 - Strict nested cross-validated ensemble evaluation.
+
+## Phase 4: final fit and Kaggle first-submission pipeline
+
+### Implemented
+
+- `src/training/train_final_frozen.py` reuses the Phase 3 model/tokenizer, maximum length, attention-mask mean pooling, FP16 CUDA extraction and Logistic Regression settings to fit on all labelled rows.
+- The final artifacts include the classifier, explicit alphabetical label mapping, training summary/configuration, 2,699 × 768 extracted embeddings, row-to-source mapping and an extraction log.
+- `src/training/package_phase4_assets.py` copies complete model/tokenizer files from the verified Hugging Face cache, checks checksums, and builds the Kaggle ZIP bundle.
+- `notebooks/kaggle_submission.ipynb` has seven executable code cells for environment/data checks, local-only loading, inference, Parquet writing and validation.
+
+### Actually run
+
+- All 2,699 training rows were embedded with `microsoft/deberta-v3-small` on the RTX 4060 Laptop GPU and the Phase 3-selected classifier was fitted on those rows.
+- The Kaggle Notebook cells were executed locally against the three-row preview test file. `submission.parquet` was readable and passed column, row count, label, null and exact ID order checks.
+- The notebook smoke test is not a competition score, since local `test.csv` contains only three preview rows.
+
+### Not yet run / deferred
+
+- The Notebook has not yet been run inside Kaggle with Internet Off and the uploaded model-assets Dataset.
+- No official Kaggle submission has been uploaded, and no leaderboard score is available.
+- The full labelled-data Logistic Regression emitted a convergence warning at `max_iter=2000`; this was retained to keep the Phase 3-selected hyperparameters unchanged. Evaluate convergence on the grouped folds before changing that setting.
+- Fine-tuning and LoRA are not used for the Phase 4 final model because their Phase 3 grouped OOF results were weaker.
+- The 18 classes match the Phase 3 saved mapping; a separate official Kaggle label schema has not been independently compared and should be checked before upload.

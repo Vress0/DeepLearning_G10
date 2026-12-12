@@ -32,4 +32,14 @@ Soft-voting results can be computed from the available base OOF probability file
 ## Deferred work
 
 - Hyperparameter sweeps and strict nested ensemble evaluation.
-- Retrain selected model on all labelled rows and evaluate a Kaggle submission.
+- Kaggle Internet-Off execution and official submission scoring; final all-data model fit is complete.
+
+## Phase 4 status (final model and Kaggle first-submission preparation)
+
+- Implemented and executed a final fit of the Phase 3-selected frozen DeBERTa + balanced Logistic Regression model on all 2,699 labelled rows. Outputs are in `outputs/phase4/final_model/`.
+- Packaged full offline model/tokenizer files and classifier into `outputs/phase4/kaggle_model_assets/` and `outputs/phase4/kaggle_model_assets.zip`; file checksums and the asset list are in `ASSET_MANIFEST.md`.
+- Created `notebooks/kaggle_submission.ipynb`, with local-only model loading and CPU fallback.
+- Locally executed the notebook against the three-row preview `test.csv`; the Parquet file was read back and validated. This smoke test does not indicate hidden-test performance.
+- Kaggle Internet-Off execution and official submission remain pending.
+- Environment: Python 3.12.14, PyTorch 2.11.0+cu128 / CUDA 12.8, Transformers 5.27.0, scikit-learn 1.9.1, pyarrow 26.0.1, RTX 4060 Laptop GPU (8 GB).
+- The final all-data classifier reached the configured `max_iter=2000` and emitted scikit-learn's convergence warning. No validation metric is attached to the all-data fit; the Phase 3 OOF metrics remain the only grouped validation estimate.
