@@ -45,6 +45,7 @@ No GPU training jobs remain active. Do not duplicate completed runs without a ne
 - `src/training/train_final_frozen.py` reuses the Phase 3 model/tokenizer, maximum length, attention-mask mean pooling, FP16 CUDA extraction and Logistic Regression settings to fit on all labelled rows.
 - The final artifacts include the classifier, explicit alphabetical label mapping, training summary/configuration, 2,699 × 768 extracted embeddings, row-to-source mapping and an extraction log.
 - `src/training/package_phase4_assets.py` copies complete model/tokenizer files from the verified Hugging Face cache, checks checksums, and builds the Kaggle ZIP bundle.
+- The Kaggle Notebook can discover a standalone `kaggle_model_assets.zip`, check its CRC, and extract it under `/kaggle/working`; this supports Kaggle Dataset upload flows that accept files but not folders.
 - `notebooks/kaggle_submission.ipynb` has seven executable code cells for environment/data checks, local-only loading, inference, Parquet writing and validation.
 
 ### Actually run

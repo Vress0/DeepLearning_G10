@@ -53,7 +53,7 @@ The Notebook has not been run inside Kaggle with Internet Off, the model assets 
 
 ## Kaggle upload steps
 
-1. Create a Kaggle Dataset named `name-that-llm-frozen-model` from the contents of `outputs/phase4/kaggle_model_assets/` (or unpack the ZIP and upload its folder contents). Keep `pretrained_model/` at the dataset root beside `classifier.joblib` and `label_classes.json`.
+1. Create a Kaggle Dataset and upload the single file `outputs/phase4/kaggle_model_assets.zip`. Kaggle does not need to upload a local folder: the submission Notebook searches attached inputs for this ZIP, checks its CRC, and extracts it into `/kaggle/working/phase4_model_assets/`. The ZIP contains the expected `name-that-llm-frozen-model/` wrapper with `classifier.joblib`, `label_classes.json` and `pretrained_model/` inside.
 2. In a new Notebook for the Name That LLM competition, attach the competition data and the model-assets Dataset.
 3. Import `notebooks/kaggle_submission.ipynb`, confirm the mounted dataset folder matches the default variable in Cell 2, and enable GPU if desired.
 4. Turn Internet Off and run all cells. The notebook should save `/kaggle/working/submission.parquet`; download it or submit it through the competition's supported Notebook flow.
@@ -63,6 +63,7 @@ The Notebook has not been run inside Kaggle with Internet Off, the model assets 
 
 - `pyarrow` was absent initially; installed version 26.0.1 into the existing project GPU environment so Parquet generation/read-back works.
 - `nbformat`/`nbclient` were not installed, and a package-index attempt was blocked by restricted network access. The seven code cells were instead compiled and executed directly, in order, from the `.ipynb` JSON; the notebook contains no outputs, preserving a clean Kaggle notebook.
+- Kaggle input setup initially exposed only `classifier.joblib`, because the UI could not upload a folder as expected. The Notebook now also supports a Dataset containing only `kaggle_model_assets.zip`; after adding that ZIP to the Dataset, create/publish a new Dataset version and attach the updated version to the Notebook.
 - The first asset packaging pass used a non-existent scikit-learn `n_classes_` attribute for its final print. Replaced it with `len(classifier.classes_)`; packaging and archive CRC validation then passed.
 - The final classifier emitted the convergence warning noted above. The classifier settings were not changed.
 

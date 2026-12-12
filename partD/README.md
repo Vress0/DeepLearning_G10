@@ -89,7 +89,7 @@ conda run -n name-that-llm-gpu python -m src.training.train_final_frozen --confi
 conda run -n name-that-llm-gpu python -m src.training.package_phase4_assets
 ```
 
-`outputs/phase4/kaggle_model_assets/` is a standalone offline bundle; its ZIP is `outputs/phase4/kaggle_model_assets.zip`. Upload the bundle contents as a Kaggle Dataset named `name-that-llm-frozen-model`, attach it with the competition data, then run `notebooks/kaggle_submission.ipynb` with Internet Off. The notebook uses local-only Hugging Face loading and writes `/kaggle/working/submission.parquet`. It falls back to CPU if CUDA is unavailable.
+`outputs/phase4/kaggle_model_assets/` is a standalone offline bundle; its ZIP is `outputs/phase4/kaggle_model_assets.zip`. You can upload that single ZIP file to a Kaggle Dataset and attach it with the competition data; the notebook discovers and safely extracts the archive under `/kaggle/working` if its files are not already unpacked. Run `notebooks/kaggle_submission.ipynb` with Internet Off. The notebook uses local-only Hugging Face loading and writes `/kaggle/working/submission.parquet`. It falls back to CPU if CUDA is unavailable.
 
 The notebook was executed locally end to end against the repository's three-row `test.csv` preview. Its Parquet output passed schema, ID order, row count, label and read-back checks. This verifies the inference pipeline only; it does not measure hidden-test or competition performance. See `outputs/phase4/PHASE4_REPORT.md` for environment, artifacts and limitations. `pyarrow` is included in `requirements.txt` for Parquet output.
 
