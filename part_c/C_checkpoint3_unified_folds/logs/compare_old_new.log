@@ -1,0 +1,38 @@
+   stage                     key  old_ba_mean  new_ba_mean  diff_mean_pp  new_ba_std  new_oof_ba
+     CP2                      E1       0.2845       0.2819       -0.2580      0.0132      0.2819
+     CP2                      E2       0.3263       0.3197       -0.6654      0.0205      0.3197
+     CP2                      E3       0.3301       0.3327        0.2631      0.0062      0.3327
+     CP2                      E4       0.3749       0.3756        0.0741      0.0206      0.3756
+     CP2                     E5a       0.3712       0.3667       -0.4432      0.0139      0.3667
+     CP2                     E5b       0.3386       0.3238       -1.4840      0.0209      0.3238
+  Fusion          T0_transformer       0.3267       0.3237       -0.2963      0.0128      0.3237
+  Fusion T1_transformer_stylo122       0.3693       0.3856        1.6309      0.0150      0.3856
+  Fusion  T2_transformer_stylo94       0.3697       0.3852        1.5543      0.0158      0.3853
+Stacking          S1_tfidf_stylo       0.3749       0.3756        0.0741      0.0206      0.3756
+Stacking        S2_roberta_stylo       0.3693       0.3856        1.6309      0.0150      0.3856
+Stacking            S3_soft_vote       0.3863       0.3852       -0.1098      0.0103      0.3852
+Stacking        S4_weighted_vote       0.3867       0.3915        0.4853      0.0090      0.3915
+Stacking          S5_stacking_lr       0.3793       0.3827        0.3372      0.0160      0.3827
+   stage                      comparison  old_diff_pp old_verdict  new_diff_pp     new_ci95_pp  new_folds_improved new_verdict  verdict_changed
+     CP2          E1 → E2：加入 Char TF-IDF         4.18        可靠改善         3.78  [+2.30, +5.19]                   4        可靠改善            False
+     CP2          E2 → E3：TF-IDF 換成僅文體特徵         0.37        無法判定         1.30  [-0.63, +3.41]                   4        無法判定            False
+     CP2                E2 → E4：加入全部文體特徵         4.85        可靠改善         5.59  [+3.63, +7.59]                   5        可靠改善            False
+     CP2           E2 → E5a：加入 MI 篩選文體特徵         4.49        可靠改善         4.71  [+2.78, +6.63]                   5        可靠改善            False
+     CP2           E2 → E5b：加入 η² 篩選文體特徵         1.23        無法判定         0.41  [-1.22, +2.11]                   4        無法判定            False
+     CP2             E4 → E5a：全部 → MI 篩選        -0.37        無法判定        -0.89  [-2.22, +0.41]                   3        無法判定            False
+     CP2             E1 → E4：Word → 全部融合         9.04        可靠改善         9.37 [+7.56, +11.30]                   5        可靠改善            False
+  Fusion        T0 → T1：加入 122 個文體特徵（主要）         4.26        可靠改善         6.19  [+4.30, +8.11]                   5        可靠改善            False
+  Fusion             T0 → T2：加入 94 個文體特徵         4.30        可靠改善         6.15  [+4.30, +8.15]                   5        可靠改善            False
+  Fusion         T2 → T1：再加入 CP2 新增 28 個        -0.04        無法判定         0.04  [-1.30, +1.37]                   2        無法判定            False
+  Fusion       E2 → T0：TF-IDF 換成 RoBERTa         0.04        無法判定         0.41  [-1.55, +2.48]                   2        無法判定            False
+  Fusion E4 → T1：TF-IDF+文體 換成 RoBERTa+文體        -0.56        無法判定         1.00  [-0.56, +2.60]                   3        無法判定            False
+  Fusion                         E4 → T0        -4.82        可靠變差        -5.19  [-6.93, -3.41]                   0        可靠變差            False
+Stacking            S1 → S5 Stacking（主要）         0.45        無法判定         0.71  [-1.04, +2.41]                   3        無法判定            False
+Stacking                   S1 → S3 等權重平均         1.15        可靠改善         0.96  [-0.07, +1.96]                   4        無法判定             True
+Stacking                    S1 → S4 加權平均         1.18        可靠改善         1.60  [+0.33, +2.97]                   3        無法判定             True
+Stacking                   S2 → S3 等權重平均         1.70        可靠改善        -0.04  [-1.37, +1.22]                   2        無法判定             True
+Stacking                    S2 → S4 加權平均         1.74        可靠改善         0.60  [-0.41, +1.63]                   4        無法判定             True
+Stacking                S2 → S5 Stacking         1.00        無法判定        -0.29  [-1.93, +1.31]                   2        無法判定            False
+Stacking                 S3 → S4（學權重的效果）         0.04        無法判定         0.63  [-0.26, +1.56]                   3        無法判定            False
+Stacking    S3 → S5（meta-classifier 的效果）        -0.70        無法判定        -0.26  [-1.81, +1.30]                   2        無法判定            False
+Stacking                 S1 → S2（兩個基底模型）        -0.56        無法判定         1.00  [-0.56, +2.60]                   3        無法判定            False

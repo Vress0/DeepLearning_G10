@@ -1,0 +1,11 @@
+fold 檢查通過： {'fold_source': 'origin/part_a_checkpoint3:part_a/checkpoint3/results/shared_prompt_folds.csv', 'fold_file_sha256': '8c6ae79c30ca76a12bd1ecebab1a521299d9469c8e35d517d673a87aefab62aa', 'identical_to_git_source': True, 'matches_partD_validation_predictions': True, 'fold_ids': '0-4 (Part D fold_1..fold_5)', 'n_docs': 2699}
+文體特徵 (2699, 122)，0.9 秒；與 CP2 快取最大差異 0.0
+E1   Word TF-IDF                    BA = 0.2819 ± 0.0132｜C = [100.0, 1000.0, 10.0, 1000.0, 100.0]｜收斂 True｜13 秒
+E2   Word + Char TF-IDF             BA = 0.3197 ± 0.0205｜C = [1000.0, 10.0, 1000.0, 100.0, 10.0]｜收斂 True｜81 秒
+E3   僅文體特徵                          BA = 0.3327 ± 0.0062｜C = [0.01, 0.01, 0.01, 0.1, 0.01]｜收斂 True｜8 秒
+E4   Word + Char + 文體（全部）           BA = 0.3756 ± 0.0206｜C = [100.0, 1000.0, 1000.0, 10.0, 100.0]｜收斂 True｜222 秒
+/Users/vress0/Desktop/github/DeepLearning_G10/part_c/C_stylometric_analysis/.venv/lib/python3.12/site-packages/joblib/externals/loky/process_executor.py:787: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+E5a  Word + Char + 文體（MI 篩選）        BA = 0.3667 ± 0.0139｜C = [100.0, 10.0, 10.0, 100.0, 100.0]｜收斂 True｜186 秒
+E5b  Word + Char + 文體（η² 篩選）        BA = 0.3238 ± 0.0209｜C = [100.0, 100.0, 100.0, 100.0, 100.0]｜收斂 True｜161 秒
+完成，總時間 784 秒

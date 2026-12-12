@@ -1,0 +1,77 @@
+{
+  "date_run": "2026-12-12 17:07:56 +0800",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "n_cpu": 10,
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "git_commit": "4ff16de0a987ea3817448fde191b9c3fca1d366a",
+    "git_branch": "feature/part-c-cp3"
+  },
+  "submission_rule_sha256": "b00475beb69d545f652697de6e33bdfcd7802b763e2df1e26b3dfc1a9ce1ea4d",
+  "folds": {
+    "fold_source": "origin/part_a_checkpoint3:part_a/checkpoint3/results/shared_prompt_folds.csv",
+    "fold_file_sha256": "8c6ae79c30ca76a12bd1ecebab1a521299d9469c8e35d517d673a87aefab62aa",
+    "identical_to_git_source": true,
+    "matches_partD_validation_predictions": true,
+    "fold_ids": "0-4 (Part D fold_1..fold_5)",
+    "n_docs": 2699
+  },
+  "outer_cv": "unified folds (Part D StratifiedGroupKFold) loaded from fold_source/shared_prompt_folds.csv",
+  "inner_cv": "cp2_experiments.inner_splits: GroupKFold(n_splits=3, shuffle=True, random_state=42) on outer-train groups",
+  "C_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "word_tfidf": {
+    "analyzer": "word",
+    "ngram_range": "(1, 2)",
+    "min_df": "2",
+    "sublinear_tf": "True",
+    "lowercase": "True",
+    "token_pattern": "(?u)\\b\\w+\\b",
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "char_tfidf": {
+    "analyzer": "char",
+    "ngram_range": "(1, 5)",
+    "min_df": "2",
+    "sublinear_tf": "True",
+    "lowercase": "False",
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "logistic_regression": {
+    "solver": "lbfgs",
+    "max_iter": 5000,
+    "tol": 0.0001
+  },
+  "mi_permutations": 20,
+  "n_boot": 2000,
+  "stylo_features_version": "2.0.0",
+  "stylo_cache_max_abs_diff": 0.0,
+  "runtime_sec": {
+    "E1": 13.137293100357056,
+    "E2": 80.62420010566711,
+    "E3": 8.004292011260986,
+    "E4": 221.74963212013245,
+    "E5a": 185.5216031074524,
+    "E5b": 161.15937685966492,
+    "total": 783.9164628982544
+  },
+  "E4_C_per_fold": {
+    "0": 100.0,
+    "1": 1000.0,
+    "2": 1000.0,
+    "3": 10.0,
+    "4": 100.0
+  },
+  "smoke": false,
+  "train_csv_md5": "61f581c1bdd4664d588a7c23c413ba0a"
+}

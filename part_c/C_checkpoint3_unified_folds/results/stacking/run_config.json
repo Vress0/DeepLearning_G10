@@ -1,0 +1,98 @@
+{
+  "date_run": "2026-12-12 17:14:25 +0800",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "n_cpu": 10,
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0",
+    "git_commit": "4ff16de0a987ea3817448fde191b9c3fca1d366a",
+    "git_branch": "feature/part-c-cp3"
+  },
+  "submission_rule_sha256": "b00475beb69d545f652697de6e33bdfcd7802b763e2df1e26b3dfc1a9ce1ea4d",
+  "folds": {
+    "fold_source": "origin/part_a_checkpoint3:part_a/checkpoint3/results/shared_prompt_folds.csv",
+    "fold_file_sha256": "8c6ae79c30ca76a12bd1ecebab1a521299d9469c8e35d517d673a87aefab62aa",
+    "identical_to_git_source": true,
+    "matches_partD_validation_predictions": true,
+    "fold_ids": "0-4 (Part D fold_1..fold_5)",
+    "n_docs": 2699
+  },
+  "inner_cv": "stacking.inner_splits: GroupKFold(5, shuffle=True, random_state=42) inside each outer train; shared by both bases",
+  "S1": {
+    "C_per_outer_fold": {
+      "0": 100.0,
+      "1": 1000.0,
+      "2": 1000.0,
+      "3": 10.0,
+      "4": 100.0
+    },
+    "C_source": "unified-fold CP2 E4 inner-CV selection (results/cp2/fold_metrics.csv); reused for inner OOF models",
+    "reproduces_cp2_E4_oof": 1.0
+  },
+  "S2": {
+    "head_training": {
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 64,
+      "max_epochs": 200,
+      "patience": 20,
+      "dropout": 0.1,
+      "stylo_hidden": 64,
+      "modality_dropout": 0.0,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "es_splits": 5,
+      "feature_set": "all",
+      "device": "cpu"
+    },
+    "max_abs_diff_vs_fusion_T1": 0.0
+  },
+  "S4_w_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "S5_meta_C_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "leakage": {
+    "K2_fit_trace_clean": true,
+    "K3_meta_train_excludes_outer_val": true
+  },
+  "n_boot": 2000,
+  "runtime_sec": {
+    "S1": 86.91799020767212,
+    "S2": 50.57045817375183,
+    "total": 265.2441477775574
+  },
+  "smoke": false
+}
