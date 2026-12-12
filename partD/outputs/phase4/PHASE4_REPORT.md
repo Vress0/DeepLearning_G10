@@ -32,8 +32,7 @@ Files are in `final_model/`: `classifier.joblib`, `label_classes.json`, `trainin
 
 The complete DeBERTa checkpoint and tokenizer files were copied from Hugging Face cache snapshot `a36c739020e01763fe789b4b85e2df55d6180012`. The copied files are ordinary readable files, not cache symlinks. Both `AutoTokenizer` and `AutoModel` loaded from the packaged folder with local files only. The Transformers load report lists unused masked-language-modeling head weights from the pretraining checkpoint; the DeBERTa encoder weights loaded successfully, as in the Phase 3 setup.
 
-- Asset folder: `outputs/phase4/kaggle_model_assets/`
-- ZIP: `outputs/phase4/kaggle_model_assets.zip` (263,458,676 bytes; ZIP CRC validation passed)
+- ZIP: `outputs/phase4/kaggle_model_assets.zip` (263,458,676 bytes; ZIP CRC validation passed). Its redundant extracted copy was removed after confirming all ten files match the ZIP hashes.
 - Total pretrained model/tokenizer files: 288,524,515 bytes.
 - Manifest with file purposes, byte sizes and SHA-256 hashes: `outputs/phase4/ASSET_MANIFEST.md` and a copy inside the asset folder.
 
@@ -41,7 +40,7 @@ The complete DeBERTa checkpoint and tokenizer files were copied from Hugging Fac
 
 `notebooks/kaggle_submission.ipynb` is self-contained and has seven code cells: environment check, input discovery, local-only model loading, masked mean-pooling inference, prediction, Parquet creation, and read-back validation. It has no project-module imports or Hugging Face download calls, and supports CPU fallback. `pyarrow` 26.0.1 was installed in the existing `name-that-llm-gpu` environment and added to `requirements.txt`.
 
-The notebook code cells were run in order in the existing GPU environment against the repository's three-row preview `test.csv` and the packaged model assets. `outputs/phase4/local_test/submission.parquet` was generated (1,736 bytes) and successfully read back. All checks passed: exactly `id` and `model`, three rows, no nulls, unique IDs, exact source ID order, labels in the saved 18-class list, and matching predictions after Parquet reload. The observed three predictions were one each for `claude-opus-4-8`, `gpt-5.6-terra`, and `gemini-3.7-flash`.
+The notebook code cells were run in order in the existing GPU environment against the repository's three-row preview `test.csv` and the packaged model assets. A temporary `submission.parquet` (1,736 bytes) was generated and successfully read back. All checks passed: exactly `id` and `model`, three rows, no nulls, unique IDs, exact source ID order, labels in the saved 18-class list, and matching predictions after Parquet reload. The observed three predictions were one each for `claude-opus-4-8`, `gpt-5.6-terra`, and `gemini-3.7-flash`. The temporary preview and ZIP extraction copies were removed after validation.
 
 This small preview validates the pipeline only. It is not an estimate of competition performance or hidden-test score.
 
@@ -49,11 +48,11 @@ This small preview validates the pipeline only. It is not an estimate of competi
 
 All 18 label strings in training data match the Phase 3 saved class mapping, and inference validates predictions against that mapping. An independent comparison with a separately published official Kaggle label schema was not available in the local project and has not been claimed here. Before the official upload, compare the saved `label_classes.json` with the competition's current allowed-label list; stop if any label differs.
 
-The Notebook has not been run inside Kaggle with Internet Off, the model assets have not yet been uploaded as a Kaggle Dataset, and no official submission or leaderboard score exists.
+The original Phase 4 submission received public score 0.3410 (reported by the project owner). The separate C=1 candidate has not yet been run/submitted on Kaggle, so its score is unknown. Kaggle runtime parity remains unverified.
 
 ## Kaggle upload steps
 
-1. Create a Kaggle Dataset named `name-that-llm-frozen-model` from the contents of `outputs/phase4/kaggle_model_assets/` (or unpack the ZIP and upload its folder contents). Keep `pretrained_model/` at the dataset root beside `classifier.joblib` and `label_classes.json`.
+1. Create a Kaggle Dataset and upload the single file `outputs/phase4/kaggle_model_assets.zip`. Kaggle does not need to upload a local folder: the submission Notebook searches attached inputs for this ZIP, checks its CRC, and extracts it into `/kaggle/working/phase4_model_assets/`. The ZIP contains the expected `name-that-llm-frozen-model/` wrapper with `classifier.joblib`, `label_classes.json` and `pretrained_model/` inside.
 2. In a new Notebook for the Name That LLM competition, attach the competition data and the model-assets Dataset.
 3. Import `notebooks/kaggle_submission.ipynb`, confirm the mounted dataset folder matches the default variable in Cell 2, and enable GPU if desired.
 4. Turn Internet Off and run all cells. The notebook should save `/kaggle/working/submission.parquet`; download it or submit it through the competition's supported Notebook flow.
@@ -63,6 +62,7 @@ The Notebook has not been run inside Kaggle with Internet Off, the model assets 
 
 - `pyarrow` was absent initially; installed version 26.0.1 into the existing project GPU environment so Parquet generation/read-back works.
 - `nbformat`/`nbclient` were not installed, and a package-index attempt was blocked by restricted network access. The seven code cells were instead compiled and executed directly, in order, from the `.ipynb` JSON; the notebook contains no outputs, preserving a clean Kaggle notebook.
+- Kaggle input setup initially exposed only `classifier.joblib`, because the UI could not upload a folder as expected. The Notebook now also supports a Dataset containing only `kaggle_model_assets.zip`; after adding that ZIP to the Dataset, create/publish a new Dataset version and attach the updated version to the Notebook.
 - The first asset packaging pass used a non-existent scikit-learn `n_classes_` attribute for its final print. Replaced it with `len(classifier.classes_)`; packaging and archive CRC validation then passed.
 - The final classifier emitted the convergence warning noted above. The classifier settings were not changed.
 
@@ -75,5 +75,6 @@ The Notebook has not been run inside Kaggle with Internet Off, the model assets 
 | Kaggle Notebook creation | Completed; seven cells syntax-checked and executed locally |
 | Preview Parquet generation and validation | Completed; three-row pipeline smoke test |
 | Independent official-label schema comparison | Pending manual Kaggle schema check |
-| Kaggle Internet-Off execution and official submission | Pending Kaggle upload/run |
+| Original Kaggle public score | 0.3410 (reported) |
+| C=1 candidate Kaggle submission and score | Pending Kaggle upload/run |
 | Hidden-test score | Not available |
