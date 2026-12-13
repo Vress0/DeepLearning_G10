@@ -1,6 +1,6 @@
 # Part C｜文體特徵工程（Stylometry）
 
-Name That LLM 期末專題的 C 部分。所有分數都是依 `prompt_id` 分組的 5-Fold GroupKFold 交叉驗證，**不是 Kaggle 排行榜成績**。
+Name That LLM 期末專題的 C 部分。所有分數都是依 `prompt_id` 分組的 5 折交叉驗證，**不是 Kaggle 排行榜成績**。CP1、CP2、Fusion、Stacking 各資料夾保留當時的 GroupKFold 結果；Checkpoint 3 全組統一 fold（Part D 的 StratifiedGroupKFold）的結果在 `C_checkpoint3_unified_folds/`。
 
 | 資料夾 | 內容 |
 |---|---|
@@ -9,6 +9,7 @@ Name That LLM 期末專題的 C 部分。所有分數都是依 `prompt_id` 分�
 | `C_integration_kit/` | 給組員串接用的 `stylo_kit` 套件、洩漏稽核與測試 |
 | `C_transformer_fusion/` | 凍結 roberta-base 嵌入＋文體特徵融合（T0 → T1 +4.26 pp） |
 | `C_stacking_ensemble/` | Stacking／Soft Voting 比較（S1–S5） |
+| `C_checkpoint3_unified_folds/` | Checkpoint 3：在全組統一 fold 上重跑 CP2／Fusion／Stacking；依事前規則提交 S3（BA 0.3852） |
 | `C_kaggle_submission/` | Kaggle 提交 notebook、離線資產與提交前檢查清單 |
 | `C_final_presentation/` | Checkpoint 2 C 部分 4 頁簡報（.pptx／.pdf）與建置腳本 |
 

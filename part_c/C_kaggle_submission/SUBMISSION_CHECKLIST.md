@@ -6,7 +6,7 @@
 
 | # | 項目 | 結果 | 證據 |
 |---|---|---|---|
-| A1 | 提交流程與已驗證實驗一致：以 CP2 的 5 折重跑提交流程，C 每折相同、S1 與 CP2 E4 逐篇相同、S1／S2／S3 機率差異 0、各折 S3 BA 相同（OOF 0.3863） | ✔ | `results/pipeline_reproduction.json`、`verify_pipeline_reproduction.ipynb` |
+| A1 | 提交流程與已驗證實驗一致：以 CP2 的 5 折重跑提交流程，C 每折相同、S1 與 CP2 E4 逐篇相同、S1／S2／S3 機率差異 0、各折 S3 BA 相同（OOF 0.3863，CP2 舊 GroupKFold）。統一 fold 上的 S3 為 0.3852，見 `../C_checkpoint3_unified_folds/` | ✔ | `results/pipeline_reproduction.json`、`verify_pipeline_reproduction.ipynb` |
 | A2 | 訓練集 embedding 與 Transformer fusion 已存的逐位元相同（torch 預設 4 執行緒；改成 10 執行緒會有 ~7e-6 浮點差異，因此不設定執行緒數） | ✔ | 同上 |
 | A3 | 離線：程式內封鎖所有非本機連線，流程中對外連線嘗試 0 次；`HF_HUB_OFFLINE`／`TRANSFORMERS_OFFLINE` | ✔ | `results/local_run_demo_test/run_log_s3.json` → `L5_network_attempts` |
 | A4 | 權重來源：roberta-base（HF revision `e2da8e2f…`）6 個檔案的 SHA-256 與程式內固定值相符；`model.safetensors` 雜湊＝HF LFS 物件識別碼；載入後參數指紋與 CV 實驗相同；推論前後不變（未微調） | ✔ | 同上；`kaggle_dataset/c-s3-assets/MANIFEST.sha256` |
