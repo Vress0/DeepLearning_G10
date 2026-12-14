@@ -52,11 +52,11 @@ fold 編號 0–4 對應 Part D 的資料夾 `fold_1`–`fold_5`。
 
 ```bash
 export PYTHONDONTWRITEBYTECODE=1
-part_c/C_stylometric_analysis/.venv/bin/python part_c/C_checkpoint3_unified_folds/run_cp2.py        # E1–E5b
-part_c/C_transformer_fusion/.venv/bin/python   part_c/C_checkpoint3_unified_folds/run_fusion.py     # T0–T2
-part_c/C_transformer_fusion/.venv/bin/python   part_c/C_checkpoint3_unified_folds/run_stacking.py   # S1–S5
-part_c/C_transformer_fusion/.venv/bin/python   part_c/C_checkpoint3_unified_folds/decide_submission.py
-part_c/C_transformer_fusion/.venv/bin/python   part_c/C_checkpoint3_unified_folds/compare_old_new.py
+part_c/CP1/C_stylometric_analysis/.venv/bin/python part_c/C_checkpoint3_unified_folds/run_cp2.py        # E1–E5b
+part_c/CP2/C_transformer_fusion/.venv/bin/python   part_c/C_checkpoint3_unified_folds/run_fusion.py     # T0–T2
+part_c/CP2/C_transformer_fusion/.venv/bin/python   part_c/C_checkpoint3_unified_folds/run_stacking.py   # S1–S5
+part_c/CP2/C_transformer_fusion/.venv/bin/python   part_c/C_checkpoint3_unified_folds/decide_submission.py
+part_c/CP2/C_transformer_fusion/.venv/bin/python   part_c/C_checkpoint3_unified_folds/compare_old_new.py
 ```
 
 順序不能換：Fusion 需要 CP2 的 E2／E4 參考結果，Stacking 需要 CP2 E4 選出的 C 與 Fusion T1 的機率（用來做再現性比對）。
@@ -73,6 +73,6 @@ part_c/C_transformer_fusion/.venv/bin/python   part_c/C_checkpoint3_unified_fold
 | `compare_old_new.py` | 新舊 fold 對照 → `results/old_vs_new_*.csv`、`figures/fig01_old_vs_new_ba.png` |
 | `fold_source/shared_prompt_folds.csv` | 外層 fold（150 個 prompt → fold 0–4；不含原文與標籤） |
 | `results/cp2`、`results/fusion`、`results/stacking` | 各折分數、彙整、比較（含 bootstrap CI 與 verdict）、混淆矩陣、各類召回率、fold 檢查與洩漏檢查、`run_config.json` |
-| `test/` | 沒有人會讀、刪掉也不影響的細節檔（各 seed 分數、S4 權重掃描、S5 的 C 選擇、每折 meta 決策、錯誤結構）；程式不會讀取 |
+| `test/` | 重跑時產生的細節檔（各 seed 分數、S4 權重掃描等），程式不會讀取；不放進 repo（已列入 `.gitignore`） |
 | `logs/` | 各 runner 的執行輸出 |
 | `cache/` | 逐篇 fold、OOF 預測與機率（由競賽資料衍生，含 id 與標籤；已列入 `.gitignore`，**請勿上傳**） |

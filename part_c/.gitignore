@@ -14,3 +14,5 @@ __pycache__/
 C_checkpoint3_*/results/**/oof_*
 C_checkpoint3_*/results/**/folds*.csv
 C_checkpoint3_*/cache/
+# 重跑時產生、沒有程式會讀的細節檔
+C_checkpoint3_*/test/
