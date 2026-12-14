@@ -1,7 +1,7 @@
 seed: 42
 data:
   train_path: train.csv
-  test_path: test.csv
+  test_path: data/local_preview/test_preview.csv
   text_column: text
   target_column: model
   group_column: prompt_id
@@ -31,4 +31,3 @@ classifier:
 outputs:
   results_dir: experiments/results
   predictions_dir: experiments/predictions
-  logs_dir: experiments/logs

@@ -15,7 +15,7 @@ These are Phase 3 grouped OOF results, not Kaggle test scores. Phase 4 did not r
 
 ## Final all-data fit
 
-- Data: all 2,699 rows from `train.csv`, 150 prompt groups and 18 observed classes. `test.csv` was used only for inference validation.
+- Data: all 2,699 rows from `train.csv`, 150 prompt groups and 18 observed classes. The 3-row `data/local_preview/test_preview.csv` was used only for inference validation.
 - Encoder/tokenizer: `microsoft/deberta-v3-small`; full Transformer parameters frozen, encoder in eval mode.
 - Tokenization: padding and truncation, maximum length 384.
 - Embeddings: 768 dimensions; attention-mask weighted mean pooling; padding tokens excluded; no L2 normalization; extraction batch 16; CUDA FP16 autocast.
@@ -40,7 +40,7 @@ The complete DeBERTa checkpoint and tokenizer files were copied from Hugging Fac
 
 `notebooks/kaggle_submission.ipynb` is self-contained and has seven code cells: environment check, input discovery, local-only model loading, masked mean-pooling inference, prediction, Parquet creation, and read-back validation. It has no project-module imports or Hugging Face download calls, and supports CPU fallback. `pyarrow` 26.0.1 was installed in the existing `name-that-llm-gpu` environment and added to `requirements.txt`.
 
-The notebook code cells were run in order in the existing GPU environment against the repository's three-row preview `test.csv` and the packaged model assets. A temporary `submission.parquet` (1,736 bytes) was generated and successfully read back. All checks passed: exactly `id` and `model`, three rows, no nulls, unique IDs, exact source ID order, labels in the saved 18-class list, and matching predictions after Parquet reload. The observed three predictions were one each for `claude-opus-4-8`, `gpt-5.6-terra`, and `gemini-3.7-flash`. The temporary preview and ZIP extraction copies were removed after validation.
+The notebook code cells were run in order in the existing GPU environment against `data/local_preview/test_preview.csv` and the packaged model assets. This is a three-row local smoke-test preview, not the official competition test set. A temporary `submission.parquet` (1,736 bytes) was generated and successfully read back. All checks passed: exactly `id` and `model`, three rows, no nulls, unique IDs, exact source ID order, labels in the saved 18-class list, and matching predictions after Parquet reload. The observed three predictions were one each for `claude-opus-4-8`, `gpt-5.6-terra`, and `gemini-3.7-flash`. The temporary preview and ZIP extraction copies were removed after validation.
 
 This small preview validates the pipeline only. It is not an estimate of competition performance or hidden-test score.
 
@@ -48,7 +48,7 @@ This small preview validates the pipeline only. It is not an estimate of competi
 
 All 18 label strings in training data match the Phase 3 saved class mapping, and inference validates predictions against that mapping. An independent comparison with a separately published official Kaggle label schema was not available in the local project and has not been claimed here. Before the official upload, compare the saved `label_classes.json` with the competition's current allowed-label list; stop if any label differs.
 
-The original Phase 4 submission received public score 0.3410 (reported by the project owner). The separate C=1 candidate has not yet been run/submitted on Kaggle, so its score is unknown. Kaggle runtime parity remains unverified.
+Original Phase 4 public score: `0.341`. Separate C=1 candidate public score: `0.345` (+`0.004`, 0.4 percentage points; reported by the project owner). Kaggle runtime parity remains unverified.
 
 ## Kaggle upload steps
 
@@ -76,5 +76,5 @@ The original Phase 4 submission received public score 0.3410 (reported by the pr
 | Preview Parquet generation and validation | Completed; three-row pipeline smoke test |
 | Independent official-label schema comparison | Pending manual Kaggle schema check |
 | Original Kaggle public score | 0.3410 (reported) |
-| C=1 candidate Kaggle submission and score | Pending Kaggle upload/run |
+| C=1 candidate Kaggle public score | 0.345 (reported) |
 | Hidden-test score | Not available |

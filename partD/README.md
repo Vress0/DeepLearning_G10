@@ -10,6 +10,8 @@ python -m pip install -r requirements.txt
 python -m src.training.train_baseline --config configs/baseline.yaml
 ```
 
+The configured local test file is a three-row smoke-test preview. The baseline runner skips submission generation for this preview. Set `data.test_path` to a separately obtained full test set only when intentionally creating a local prediction file; Kaggle submissions are produced by the dedicated competition notebooks.
+
 ## NVIDIA GPU environment
 
 The tested local setup uses a separate Conda environment so it does not alter the existing CPU environment:
@@ -35,7 +37,7 @@ The baseline trains word and character TF-IDF features with balanced Logistic Re
 - `experiments/results/baseline_fold_scores.csv`
 - `experiments/results/baseline_confusion_matrix.png`
 - `experiments/predictions/baseline_oof_predictions.csv`
-- `submissions/baseline_submission.csv` (when `test.csv` is available)
+- `submissions/baseline_submission.csv` (when a test file is configured)
 
 Paths in YAML are resolved relative to `partD`, and all random seeds are explicit. For Transformer experiments install the commented optional dependencies in `requirements.txt`, then use `configs/transformer.yaml` or `configs/lora.yaml` with `src.training.train_transformer`.
 
@@ -91,7 +93,7 @@ conda run -n name-that-llm-gpu python -m src.training.package_phase4_assets
 
 `outputs/phase4/kaggle_model_assets.zip` is the original standalone offline bundle. The redundant extracted copy has been removed. Upload the ZIP to a Kaggle Dataset and attach it with competition data; the notebook discovers and safely extracts it under `/kaggle/working`. Run `notebooks/kaggle_submission.ipynb` with Internet Off. The notebook uses local-only Hugging Face loading and writes `/kaggle/working/submission.parquet`. It falls back to CPU if CUDA is unavailable.
 
-The notebook was executed locally end to end against the repository's three-row `test.csv` preview. Its temporary Parquet output passed schema, ID order, row count, label and read-back checks, and was removed after validation. This verifies the inference pipeline only; it does not measure hidden-test or competition performance. See `outputs/phase4/PHASE4_REPORT.md` for environment, artifacts and limitations. `pyarrow` is included in `requirements.txt` for Parquet output.
+The notebook was executed locally end to end against `data/local_preview/test_preview.csv`, a three-row preview. Its temporary Parquet output passed schema, ID order, row count, label and read-back checks, and was removed after validation. This verifies the inference pipeline only; it does not measure hidden-test or competition performance. The preview is not the official test set. See `outputs/phase4/PHASE4_REPORT.md` for environment, artifacts and limitations. `pyarrow` is included in `requirements.txt` for Parquet output.
 
 ## Phase 4.1 / 4.2 diagnostics (completed)
 
@@ -105,10 +107,50 @@ The one-off Kaggle runtime diagnostic did not produce a competition score; its f
 
 - Nested prompt-grouped validation used the saved five outer folds. Inner folds selected C values `[2, 2, 1, 1, 1]`; the nested selection procedure scored Balanced Accuracy `0.3767` and Macro F1 `0.3716`. Fixed C=4 on those same outer folds scored `0.3726` / `0.3701`.
 - A fixed C=1 classifier on those identical outer folds scored Balanced Accuracy `0.3760` and Macro F1 `0.3697`. Against fixed C=4, Balanced Accuracy improved by `0.0033`, while Macro F1 was lower by `0.0004`. All five C=1 outer fits converged.
-- These are local grouped validation results, not Kaggle scores. The candidate has not been submitted to Kaggle.
+- These local grouped validation results are separate from the leaderboard. The C=1 candidate subsequently received Kaggle public score `0.345`, versus `0.341` for the original C=4 submission.
 - Candidate files: `notebooks/kaggle_submission_candidate_c1.ipynb`, `src/evaluation/phase4_nested_search.py`, `src/evaluation/package_phase4_c1_candidate.py`, and `outputs/phase4_candidates/c1_nested/` (ZIP, report and nested validation files).
 
-To get an actual score, upload `outputs/phase4_candidates/c1_nested/name_that_llm_frozen_c1_assets.zip` as a Kaggle Dataset, attach it and the competition data to `notebooks/kaggle_submission_candidate_c1.ipynb`, enable GPU if available, then run all cells. It writes `/kaggle/working/submission.parquet`; submit that output as a separate Kaggle submission and compare the public score with the original `0.3410`. The local three-row Parquet check verifies submission format only.
+The C=1 candidate achieved Kaggle public score `0.345`, an increase of `0.004` (0.4 percentage points) over the original `0.341`. The local three-row Parquet check only verified the submission format; the score came from the Kaggle submission.
+
+## Phase 5 sparse TF-IDF ablations
+
+- **Phase 5.1:** grouped OOF word, `char_wb`, and word + `char_wb` TF-IDF baselines at C=1/2. Best new pooled OOF BA was `0.2974`; best Macro F1 was `0.2872`. The historical Phase 3 word + `char` baseline remains stronger at BA `0.3137` / Macro F1 `0.3057`. Its reproduction differs from the original OOF on 3/2,699 labels and is not exact.
+- **Phase 5.2:** aligned historical and reproduced TF-IDF, sparse candidates, and Frozen DeBERTa C=2 OOF outputs; saved row/class/prompt error analyses and confusion matrices. At that phase, compatible probabilities for the exact candidates were unavailable, so hard-label complementarity was not treated as proof of fusion benefit. Phase 5.4 later generated nested probabilities for the selected DeBERTa C=2 and word + `char` TF-IDF C=4 pair.
+- **Phase 5.3:** controlled `char` versus `char_wb`, character-only versus word+character, and FeatureUnion-style versus explicit post-concatenation row L2 ablation; C was pre-registered as 1/2/4. It completed 90 grouped fold fits with no convergence warnings. Matched-fold results generally favored `char` over `char_wb`; extra row-wise normalization reduced BA in all six matched comparisons. Word features usually helped over character-only. The closest historical match (word + `char`, FeatureUnion-style, C=4) scored BA `0.3137` / Macro F1 `0.3058` and exactly matches the Phase 5.1 reproduction's hard predictions. That reproduction still differs from the original Phase 3 OOF on 3/2,699 rows (all in fold 3); historical runtime metadata is incomplete. Phase 5.3 uses max_iter=5000 versus historical 3000; Phase 5.1 used a 100,000-feature word vocabulary versus Phase 5.3's 150,000, so Phase 5.1 `char_wb` results are not exact matches to this ablation.
+- **Phase 5.4.1:** independently reconstructed the nested fusion audit and checked source artifacts without retraining.
+- **Phase 5.5:** fitted full-data DeBERTa C=2 and word + raw-char TF-IDF C=4 models, selected fusion weights 0.2/0.8, and packaged an inference bundle. Its three-row preview Parquet is a format check only, not a competition submission.
+- **Phase 5.6:** official inference is blocked because the complete competition test file and official sample submission are absent. No full-test predictions or Kaggle submission were produced. See `outputs/phase5/phase5_6_official_test_inference/PHASE5_6_REPORT.md`.
+- **Recommendation:** nested fusion OOF results are promising, but deployment output still requires the official test set and sample submission. Do not treat OOF metrics or local preview output as a Kaggle score.
+
+Reports and reproducible runners: `outputs/phase5/phase5_1_tfidf/`, `outputs/phase5/phase5_2_error_analysis/`, `outputs/phase5/phase5_3_character_ablation/`, `outputs/phase5/phase5_4_nested_probability_fusion/`, and `src/phase5/`.
+
+## Folder map
+
+```text
+configs/                         Experiment settings
+data/local_preview/              Three-row local inference preview; not official Kaggle test data
+docs/                            Experiment plan, checkpoint notes, and research notes
+experiments/historical_scripts/  Preserved original one-off baseline script
+experiments/predictions/         Original baseline OOF predictions
+experiments/results/             Original grouped folds and baseline metrics
+notebooks/                       Exploration, result analysis, and C1/C2 Kaggle inference notebooks
+outputs/phase3/                  Transformer cross-validation runs, logs, plots, and fold checkpoints
+outputs/phase4/                  Frozen DeBERTa final model and original Kaggle bundle
+outputs/phase4_candidates/       C searches, audits, and deployment candidates
+outputs/phase5/                  Sparse ablations, error analysis, fusion, and deployment artifacts
+src/data/                        Input validation, cleaning, and group splits
+src/evaluation/                  Metrics and experiment analysis/package entry points
+src/models/                      TF-IDF and model-building components
+src/phase5/                      Phase 5 reproducible experiment runners
+src/training/                    Baseline, embedding, Transformer, and deployment training entry points
+submissions/                     Generated local submission files (ignored by Git)
+```
+
+`train.csv` remains the labelled training source. The former root `test.csv` was moved to `data/local_preview/test_preview.csv` because it contains only three rows; Kaggle notebooks still read the official competition test file from `/kaggle/input`.
+
+The original exploratory baseline script is retained as `experiments/historical_scripts/historical_phase3_tfidf_baseline.py`. Use `src.training.train_baseline` for current repeatable runs.
+
+Saved Phase 3 to Phase 5 output folders contain source-linked results and are intentionally kept in their existing names. See `docs/folder_guide.md` for a directory-by-directory guide. C1 and C2 Kaggle notebooks are together in `notebooks/`.
 
 ## Data
 
