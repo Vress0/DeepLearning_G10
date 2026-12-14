@@ -21,7 +21,7 @@ The C=1 all-training-data classifier converged at `776` iterations. Training sco
 
 ## Kaggle score status
 
-No competition prediction was submitted during packaging. The public Kaggle score is unknown until `notebooks/kaggle_submission_candidate_c1.ipynb` is run and submitted through Kaggle. OOF metrics are not leaderboard scores, and no hidden labels were used.
+The C=1 candidate was submitted to Kaggle and received public score **0.345**, compared with **0.341** for the original Phase 4 C=4 submission (+0.004, or 0.4 percentage points). The public score is an observed leaderboard result, not a hidden-label validation metric; no test labels were used to tune the candidate.
 
 ## Files
 
