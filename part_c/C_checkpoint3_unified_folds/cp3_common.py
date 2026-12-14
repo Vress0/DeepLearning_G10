@@ -27,10 +27,10 @@ import pandas as pd
 CP3 = Path(__file__).resolve().parent                # part_c/C_checkpoint3_unified_folds
 PART_C = CP3.parent
 REPO = PART_C.parent
-CP2_DIR = PART_C / "C_checkpoint2_feature_engineering"
-KIT_DIR = PART_C / "C_integration_kit"
-TF_DIR = PART_C / "C_transformer_fusion"
-ST_DIR = PART_C / "C_stacking_ensemble"
+CP2_DIR = PART_C / "CP2" / "C_checkpoint2_feature_engineering"
+KIT_DIR = PART_C / "CP2" / "C_integration_kit"
+TF_DIR = PART_C / "CP2" / "C_transformer_fusion"
+ST_DIR = PART_C / "CP2" / "C_stacking_ensemble"
 DATA = PART_C / "name-that-llm" / "train.csv"
 
 FOLD_FILE = CP3 / "fold_source" / "shared_prompt_folds.csv"
