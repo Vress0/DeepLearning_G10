@@ -1,0 +1,4 @@
+-r ../01_stylometry_and_fusion/CP2/C_transformer_fusion/requirements.txt
+pyarrow==26.0.1
+peft==0.22.0
+accelerate==1.16.0

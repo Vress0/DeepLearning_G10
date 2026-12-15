@@ -3,7 +3,7 @@
 > **範圍**：整合 C 組三個階段——①文體特徵工程（Checkpoint 1–2）、②Transformer Fusion、③Ensemble——以及最終 Kaggle 提交。
 > **數字來源**：全部來自各資料夾 `results/` 的實際執行結果（逐頁標註）；沒有任何數字是估計或挑選後的結果。
 > **建議長度**：正文 12 頁（約 15 分鐘）＋ 備用 4 頁。每頁一個主要訊息，標題即結論。
-> **驗證切分**：Checkpoint 3 起全組（A、C、D）統一使用 Part D 的 StratifiedGroupKFold。第 5–12 頁的數字全部取自 `C_checkpoint3_unified_folds/results/`（在統一 fold 上重跑），標明「CP2 舊 fold」者除外。
+> **驗證切分**：Checkpoint 3 起全組（A、C、D）統一使用 Part D 的 StratifiedGroupKFold。第 5–12 頁的數字全部取自 `../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/results/`（在統一 fold 上重跑），標明「CP2 舊 fold」者除外。
 > **一致的判定規則（三個階段都在看結果前固定）**：prompt 層級 paired bootstrap 95% CI 下界 > 0 **且** 至少 4/5 折改善，才稱為「可靠改善」。
 
 ---
@@ -47,8 +47,8 @@
 - 變異拆解（η²）：80 個特徵中只有 **5 個**的模型效應大於題目效應，全部與 em dash 或撇號有關（例：em dash 頻率 模型 36.8% vs 題目 7.3%）。
 - 平均句長、詞長、詞彙多樣性主要由**題目**決定（題目 η² 39–55%）。
 
-**圖**：`C_stylometric_analysis/figures_slides/s1_unicode_glyph_choice.png`
-**出處**：`C_stylometric_analysis/research_findings.md`
+**圖**：`../01_stylometry_and_fusion/CP1/C_stylometric_analysis/figures_slides/s1_unicode_glyph_choice.png`
+**出處**：`../01_stylometry_and_fusion/CP1/C_stylometric_analysis/research_findings.md`
 
 **講者備忘稿**：
 > 第一階段的 EDA 發現，最能區分模型的不是寫了什麼，而是用哪一種符號。例如 Gemini 幾乎不用 em dash，Claude 從不用彎撇號。我們做了變異拆解，發現大多數文體特徵其實反映的是題目，只有字形相關的特徵是模型效應比較大。這也提醒我們：處理文字時不能做 Unicode 正規化，否則會把最重要的線索抹掉。
@@ -84,7 +84,7 @@
 - 標點正規化：Char TF-IDF 輸入統一字形後 −0.41 pp（CI [−1.11, +0.26]，不顯著）；有文體特徵時差異更小（CP2 舊 fold，未在統一 fold 重跑）。
 - CP2 新增的 28 個特徵只在「只用文體」時有幫助（+1.22 pp，CP2 舊 fold）；在融合模型中沒有額外貢獻（統一 fold：T2 → T1 +0.04 pp，無法判定）。
 
-**圖**：`C_checkpoint3_unified_folds/figures/slides/fig_s1_ablation_E1_E5.png`（統一 fold）　**出處**：`C_checkpoint3_unified_folds/results/cp2/experiment_summary.csv`、`improvement_comparisons.csv`
+**圖**：`../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/figures/slides/fig_s1_ablation_E1_E5.png`（統一 fold）　**出處**：`../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/results/cp2/experiment_summary.csv`、`improvement_comparisons.csv`
 
 ---
 
@@ -103,7 +103,7 @@
 - 兩種完全不同的文字表示（稀疏 n-gram、深層語境向量）加上文體特徵都提升 5–6 pp → 文體特徵提供**兩者都沒有的資訊**。
 - 提供者層級 BA 提升更多（0.535 → 0.596）：文體特徵主要修正「猜錯公司」。
 
-**圖**：`C_transformer_fusion/figures/fig01_performance_T0_T1_T2.png`（⚠ 現有圖是舊 fold 數字，需用統一 fold 結果重畫）　**出處**：`C_checkpoint3_unified_folds/results/fusion/`
+**圖**：`../01_stylometry_and_fusion/CP2/C_transformer_fusion/figures/fig01_performance_T0_T1_T2.png`（⚠ 現有圖是舊 fold 數字，需用統一 fold 結果重畫）　**出處**：`../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/results/fusion/`
 
 ---
 
@@ -133,7 +133,7 @@
 
 \* **切分敏感**：舊 GroupKFold 上 S1 → S3 是 +1.15 pp（CI [+0.07, +2.30]）；換成全組統一 fold 後變成 +0.96 pp（CI [−0.07, +1.96]），CI 下界從剛好 > 0 變成剛好 < 0。差異本身方向一致，但大小和折間變異相近，不能當作可靠改善。
 
-**圖**：`C_checkpoint3_unified_folds/figures/fig01_old_vs_new_ba.png`（新舊 fold 對照）；bootstrap CI 圖（⚠ 現有圖是舊 fold 數字，需用統一 fold 結果重畫）
+**圖**：`../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/figures/fig01_old_vs_new_ba.png`（新舊 fold 對照）；bootstrap CI 圖（⚠ 現有圖是舊 fold 數字，需用統一 fold 結果重畫）
 
 **講者備忘稿**：
 > 我們事前宣告的主要假設是 Stacking 會勝過單一模型，這個假設沒有得到支持：只多 0.7 個百分點，信賴區間包含 0。三種組合方式都比 S1 高一點，觀察值最高的是加權平均 S4，但沒有一個同時符合「CI 下界大於 0」和「至少 4 折改善」。另外，換成全組統一的切分之後，等權重平均原本剛好過門檻的 CI 下界掉到 0 以下，這說明組合方式之間的差距很小、會隨切分改變，我們不把它當作可靠改善。
@@ -149,7 +149,7 @@
 - S5 在內層資料上的最佳 CV BA（0.355–0.365）**每一折都低於**直接平均（0.375–0.384）——不看外層結果就能預期它不會更好；外層 S3 → S5 −0.26 pp，無法判定。
 - 推論原因：內層模型只用 64% 資料訓練，機率分布與最終模型不同；meta-classifier 有 666 個參數，每類只有約 120 篇。
 
-**圖**：`C_stacking_ensemble/figures/fig04_meta_decisions.png`（⚠ 現有圖是舊 fold 數字，需用統一 fold 結果重畫）
+**圖**：`../01_stylometry_and_fusion/CP2/C_stacking_ensemble/figures/fig04_meta_decisions.png`（⚠ 現有圖是舊 fold 數字，需用統一 fold 結果重畫）
 
 ---
 
@@ -162,7 +162,7 @@
 - S3 相對 S1 受益最多：gpt-6-astra（+6.7 pp）、kimi-k3（+4.0）、claude-opus-4-8（+3.3）、gpt-5.6-terra（+2.7）；變差：gemini-3.6-flash（−2.7）、gemini-3.7-flash、gpt-5.5（−2.0）。
 - S3 召回率最低的類別：claude-fable-5（0.15）、gpt-5.6-sol（0.20）、glm-5.3、glm-5.3-flash（0.21）。
 
-**圖**：`C_stacking_ensemble/figures/fig07_per_class_recall.png` 或 `C_transformer_fusion/figures/fig06_confusion_delta_T1_minus_T0.png`（⚠ 現有圖是舊 fold 數字，需用統一 fold 結果重畫）
+**圖**：`../01_stylometry_and_fusion/CP2/C_stacking_ensemble/figures/fig07_per_class_recall.png` 或 `../01_stylometry_and_fusion/CP2/C_transformer_fusion/figures/fig06_confusion_delta_T1_minus_T0.png`（⚠ 現有圖是舊 fold 數字，需用統一 fold 結果重畫）
 
 ---
 
@@ -188,7 +188,7 @@
 
 **標題**：依事前規則選出 S3（等權重平均）；文體特徵是本專題最穩定的貢獻
 
-**最終提交（`C_kaggle_submission/`）**
+**最終提交（`../01_stylometry_and_fusion/CP3/C_kaggle_submission/`）**
 - 模型：S3 ＝ 0.5 × (TF-IDF＋文體＋LR) ＋ 0.5 × (凍結 RoBERTa＋文體＋融合分類頭)。
 - 選擇依據：看到統一 fold 分數前寫定的規則（S3 OOF BA ≥ S1 → S3）；0.3852 ≥ 0.3756。S4 觀察值較高（0.3915），但規則只比較 S3 與 S1，不事後改選。
 - 在 Kaggle Notebook 內以完整 `train.csv` 重新訓練；離線執行（附加資料集只含程式碼與公開的 roberta-base 權重，SHA-256 驗證）。
@@ -212,7 +212,7 @@
 ## 備用投影片（Q&A）
 
 ### 備用 A｜為什麼不做 fine-tuning？
-- 實測每 epoch 1.6–2.6 分鐘，完整 5 折 × 3 seed 對照約 4–6.4 小時（`C_transformer_fusion/results/finetune_cost_benchmark.csv`）。
+- 實測每 epoch 1.6–2.6 分鐘，完整 5 折 × 3 seed 對照約 4–6.4 小時（`../01_stylometry_and_fusion/CP2/C_transformer_fusion/results/finetune_cost_benchmark.csv`）。
 - 每折只有約 1,700 篇訓練資料，容易學到題目；目前主要錯誤（同家族版本）不一定能靠 fine-tuning 解決。
 
 ### 備用 B｜為什麼選 S3 而不是 S1？
@@ -234,9 +234,9 @@
 
 | 頁 | 檔案 |
 |---|---|
-| 3 | `C_stylometric_analysis/research_findings.md`、`results/` |
-| 4–5 | `C_checkpoint3_unified_folds/results/cp2/experiment_summary.csv`、`improvement_comparisons.csv`；標點正規化與 28 個新特徵（舊 fold）、成本：`C_checkpoint2_feature_engineering/results/` |
-| 6 | `C_checkpoint3_unified_folds/results/fusion/performance_summary.csv`、`comparisons.csv` |
-| 7–10 | `C_checkpoint3_unified_folds/results/stacking/performance_summary.csv`、`comparisons.csv`、`per_class_recall.csv`；`C_checkpoint3_unified_folds/test/stacking_meta_decisions_per_fold.csv`、`stacking_S5_meta_C_cv.csv`、`stacking_error_structure.csv`；新舊對照 `results/old_vs_new_comparisons.csv` |
-| 11 | 各資料夾 `results/leakage_checks.json`；`C_checkpoint3_unified_folds/results/*/run_config.json`、`cp2/split_checks.csv`、`fusion/leakage_L5_permuted_labels.csv`；`C_kaggle_submission/results/pipeline_reproduction.json` |
-| 12 | `C_kaggle_submission/results/`；`C_checkpoint3_unified_folds/results/submission_decision.json` |
+| 3 | `../01_stylometry_and_fusion/CP1/C_stylometric_analysis/research_findings.md`、`results/` |
+| 4–5 | `../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/results/cp2/experiment_summary.csv`、`improvement_comparisons.csv`；標點正規化與 28 個新特徵（舊 fold）、成本：`../01_stylometry_and_fusion/CP2/C_checkpoint2_feature_engineering/results/` |
+| 6 | `../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/results/fusion/performance_summary.csv`、`comparisons.csv` |
+| 7–10 | `../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/results/stacking/performance_summary.csv`、`comparisons.csv`、`per_class_recall.csv`；`../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/test/stacking_meta_decisions_per_fold.csv`、`stacking_S5_meta_C_cv.csv`、`stacking_error_structure.csv`；新舊對照 `results/old_vs_new_comparisons.csv` |
+| 11 | 各資料夾 `results/leakage_checks.json`；`../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/results/*/run_config.json`、`cp2/split_checks.csv`、`fusion/leakage_L5_permuted_labels.csv`；`../01_stylometry_and_fusion/CP3/C_kaggle_submission/results/pipeline_reproduction.json` |
+| 12 | `../01_stylometry_and_fusion/CP3/C_kaggle_submission/results/`；`../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/results/submission_decision.json` |

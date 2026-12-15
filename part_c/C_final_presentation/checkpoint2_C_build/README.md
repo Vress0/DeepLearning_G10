@@ -16,5 +16,5 @@
 ## 資料夾內容
 
 - `figures_slides/`：投影片用圖（由既有 results CSV 重畫，數字未重新計算）。
-- `preview/`：逐頁預覽。
+- [簡報 PDF](../C_checkpoint2_feature_engineering_slides.pdf) 可直接逐頁預覽。
 - 產生簡報與配圖的程式已在 CP3 整理時移除，可從 git 歷史取回：`git show cc62234:part_c/C_final_presentation/checkpoint2_C_build/<檔名>`。

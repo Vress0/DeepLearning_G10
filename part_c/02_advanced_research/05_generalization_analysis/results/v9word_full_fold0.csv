@@ -1,0 +1,2 @@
+version,device,qwen_dtype,fold,seed,train_rows,test_rows,full_ba,fast_ba,same_prediction,corrected,regressed,changed_both_incorrect,seconds,peak_rss_gb,network_attempts,format_ok,notebook_sha256
+v9word,cpu,float32,0,42,2160,539,0.6190932311621967,0.615389527458493,536,2,0,1,1204.2,7.56,0,True,c3b2df9d9a4db4f3d8c2f78284fb0d37e817dfb5007392fa9407d20abf248e70

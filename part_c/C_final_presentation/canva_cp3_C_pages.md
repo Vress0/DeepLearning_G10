@@ -1,8 +1,8 @@
 # Canva 頁面文字：Checkpoint 3-0｜Part C（文體特徵）新進度
 
 > 用法：每頁的「標題」「重點」直接貼進 Canva；「圖」上傳對應的 PNG；「講稿」放在備忘稿。
-> 圖都在 `part_c/C_checkpoint3_unified_folds/figures/slides/`（16:9，可直接放大到半頁或整頁）；數字來自 `results/`。
-> 所有數字取自統一 fold 的結果（`C_checkpoint3_unified_folds/results/`）。BA = Balanced Accuracy，5 折平均。
+> 圖都在 `part_c/01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/figures/slides/`（16:9，可直接放大到半頁或整頁）；數字來自 `results/`。
+> 所有數字取自統一 fold 的結果（`../01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds/results/`）。BA = Balanced Accuracy，5 折平均。
 > 對應 CP3-0 要求：C-1＝實作方法；C-2＝與 CP2 的差異；C-3、C-4＝實驗結果比較；C-5＝給全組「Leaderboard／時程／分工」頁的素材。
 
 ---

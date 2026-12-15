@@ -1,0 +1,3 @@
+base,candidate,oof_delta,lower,upper,rescued,lost
+Word,plus_B,-0.002605021129,-0.009644543873,0.004069226945,40,47
+Word,replace_B,-0.003728560776,-0.01119147229,0.003340840841,46,56
