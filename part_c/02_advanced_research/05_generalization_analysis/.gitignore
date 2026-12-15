@@ -1,0 +1,7 @@
+private/
+__pycache__/
+.pytest_cache/
+*.log
+
+G10_PartC.html
+G10_PartC.zip

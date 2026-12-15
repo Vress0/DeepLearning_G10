@@ -11,8 +11,8 @@ __pycache__/
 *.zip
 *.safetensors
 # Checkpoint 3 重跑的逐篇資料（由競賽資料衍生，含 id 與標籤）
-C_checkpoint3_*/results/**/oof_*
-C_checkpoint3_*/results/**/folds*.csv
-C_checkpoint3_*/cache/
+01_stylometry_and_fusion/CP3/C_checkpoint3_*/results/**/oof_*
+01_stylometry_and_fusion/CP3/C_checkpoint3_*/results/**/folds*.csv
+01_stylometry_and_fusion/CP3/C_checkpoint3_*/cache/
 # 重跑時產生、沒有程式會讀的細節檔
-C_checkpoint3_*/test/
+01_stylometry_and_fusion/CP3/C_checkpoint3_*/test/

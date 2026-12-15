@@ -1,0 +1,33 @@
+{
+  "train_rows": 2699,
+  "training_prompts": 150,
+  "classes": 18,
+  "disjoint_outer_folds": 5,
+  "nested_splits": 80,
+  "curve_records": 1200,
+  "stratified_group_vs_group_ari": 0.02966522076180024,
+  "permuted_ba": {
+    "Rq": 0.052264793529161364,
+    "Rq_match": 0.053856960408684554
+  },
+  "nonconstant_style": 119,
+  "raw_prompt_dominant": 104,
+  "adjusted_prompt_dominant": 95,
+  "token_signatures": [
+    "b908d397729b01efb4ae3f2b6d44eb69cafd320c149d6491cb993042e60afc05"
+  ],
+  "platform": "arm64",
+  "python": "3.12.13",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "transformers": "5.27.0",
+    "tokenizers": "0.23.3",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  }
+}

@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 A = Path('part_a/checkpoint3/results')
-C = Path('part_c/C_checkpoint3_unified_folds')
+C = Path('part_c/01_stylometry_and_fusion/CP3/C_checkpoint3_unified_folds')
 D = Path('partD/outputs/phase3')
 CP2 = Path('part_a/checkpoint2/results/fold_assignments.csv')
 FOLDS = set(range(5))
