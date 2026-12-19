@@ -6,6 +6,13 @@
 
 相關實驗見[文體特徵萃取與模型融合](../01_stylometry_and_fusion/README.md)及[進階模型研究與競賽優化](../02_advanced_research/README.md)。
 
+## Checkpoint 3-1
+
+- 研究方法有 [PowerPoint](Checkpoint3-1/PartC_研究方法_沈品沅.pptx)、[PDF](Checkpoint3-1/PartC_研究方法_沈品沅.pdf) 和[講稿與問答](Checkpoint3-1/PartC_講稿與問答.md)。
+- 程式實作請用[含檔名與講者備註的 PowerPoint](Checkpoint3-1/PartC_程式實作_沈品沅_含檔名與講稿.pptx) 和[五分鐘講稿與程式路徑對照](Checkpoint3-1/PartC_五分鐘講稿與問答_含檔案對照.pdf)。講稿第 14 至 26 頁的頁碼對應全組簡報，在 Part C 簡報中為第 1 至 13 頁。
+
+12 月 15 日的研究方法簡報保留當時的五筆公開成績。第 2、8 頁及講者備註尚未收錄兩筆 V9 成績。12 月 16 日確認 V9 Word 為 0.464，加入 20% LoRA 後為 **0.477**。完整比較見[七筆公開成績](../02_advanced_research/05_generalization_analysis/results/public_scores.csv)與[期末簡報第 4 頁](G10_PartC_Final.pdf#page=4)。
+
 ## 歷次簡報與素材
 
 `final_presentation_content.md`：正文 12 頁＋備用 4 頁，整合三個階段：

@@ -4,9 +4,9 @@
 
 手動執行各節的 Python 指令時，請先在 `part_c/02_advanced_research` 執行 `. ./shared/env.sh`。
 
-[最後一輪五折結果](05_generalization_analysis/reports/NEXT_STEPS.md)已收齊。V9 Word 加 20% LoRA 的本機 BA 為 63.75%，比原版高 0.74 個百分點，95% 差值區間包含零。[V9 Word 與融合版已提交](06_kaggle_submission/reports/V9_KAGGLE.md)。[兩筆回執](05_generalization_analysis/results/v9_kaggle_receipts.csv)標示了查核時間。
+[最後一輪五折結果](05_generalization_analysis/reports/NEXT_STEPS.md)已收齊。V9 Word 加 20% LoRA 的本機 BA 為 63.75%，比原版高 0.74 個百分點，95% 差值區間包含零。[Kaggle 公開成績](06_kaggle_submission/reports/V9_KAGGLE.md)從 V9 Word 的 0.464 提高至融合版的 **0.477**，比第一版 S3 高 10.3 個百分點。[兩筆回執](05_generalization_analysis/results/v9_kaggle_receipts.csv)列出提交編號與查核時間。
 
-其他結果請看 [組長的 ModernBERT 試跑和 Mac 權重比較](05_generalization_analysis/reports/OWNER.md)、[V9 實驗](05_generalization_analysis/reports/V9.md)、[研究報告](05_generalization_analysis/reports/EXPERIMENT_REPORT.md) 和 [Mac M5、Qwen 7B 與 V8 驗證](03_clustering_matching/reports/MAC_M5.md)。前五筆提交以 V5 Version 1 的 0.473 最高。兩份 V9 候選已完成本機五折快速模擬。V9 Word 另通過[第 0 折完整重跑](05_generalization_analysis/results/v9word_full_fold0.csv)。
+其他結果請看 [組長的 ModernBERT 試跑和 Mac 權重比較](05_generalization_analysis/reports/OWNER.md)、[V9 實驗](05_generalization_analysis/reports/V9.md)、[研究報告](05_generalization_analysis/reports/EXPERIMENT_REPORT.md) 和 [Mac M5、Qwen 7B 與 V8 驗證](03_clustering_matching/reports/MAC_M5.md)。融合版比先前最佳的 V5（0.473）多 0.4 個百分點。兩份 V9 候選已完成本機五折快速模擬。V9 Word 另通過[第 0 折完整重跑](05_generalization_analysis/results/v9word_full_fold0.csv)。
 
 2026-12-15（台灣時間）。這是 CP3 之後的探索實驗。原本的 S3、提交規則與正式成績均維持原樣。[Kaggle 公開榜](https://www.kaggle.com/competitions/name-that-llm/leaderboard) 的查榜紀錄如下，名次會隨參賽隊伍及提交結果變動。
 
@@ -19,8 +19,8 @@
 | [G10 V5 新增 Qwen 特徵](06_kaggle_submission/notebooks/g10_v5_qwen.ipynb) | 60.97% | [0.473](https://www.kaggle.com/code/shenryan/g10-v5-qwen-relative?scriptVersionId=382952720) | 6,665 |
 | [G10 V7 雙分群](06_kaggle_submission/notebooks/g10_v7_consensus.ipynb) | 61.34% | 尚未提交 | — |
 | [G10 V8 雙分群與軟性匹配](06_kaggle_submission/notebooks/g10_v8_matching.ipynb) | 63.57% | [0.464](https://www.kaggle.com/code/shenryan/g10-v8-dual-soft-matching) | — |
-| [V9 Word 訓練折 IDF 與軟匹配](06_kaggle_submission/notebooks/g10_v9_word.ipynb) | 63.01% | 已提交 59911476 | — |
-| [V9 Word 和五折 LoRA](06_kaggle_submission/notebooks/g10_v9_word_lora.ipynb) | 63.75% | 已提交 59911732 | — |
+| [V9 Word 訓練折 IDF 與軟匹配](06_kaggle_submission/notebooks/g10_v9_word.ipynb) | 63.01% | [0.464](https://www.kaggle.com/code/shenryan/g10-v9-word?scriptVersionId=383140115) | — |
+| [V9 Word 和五折 LoRA](06_kaggle_submission/notebooks/g10_v9_word_lora.ipynb) | 63.75% | [0.477](https://www.kaggle.com/code/shenryan/g10-v9-word-lora?scriptVersionId=383140878) | — |
 | [V9 詞彙和字元交叉確認](06_kaggle_submission/notebooks/g10_v9_agreement.ipynb) | 62.31% | 尚未提交 | — |
 
 V2 在公開榜提升 4.6 個百分點，兩次查榜相差 505 名。本地與公開榜相差 9.45 個百分點。V2 同時加入外部語料及同題調整，單靠這次提交無法拆出各自對公開榜的影響。

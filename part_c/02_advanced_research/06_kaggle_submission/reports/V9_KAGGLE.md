@@ -9,7 +9,14 @@
 
 共用輸入為競賽、shenryan/c-s3-assets、[NTL public in-style pool v1](https://www.kaggle.com/datasets/prvsiyan/ntl-public-in-style-pool-v1) 及 [Qwen2.5-1.5B 基礎版 v1](https://www.kaggle.com/models/qwen-lm/qwen2.5/Transformers/1.5b/1)。兩版均沿用 V8 的文體、凍結特徵與外部資料，V9 Word 只在訓練文章估計 IDF，依詞彙相似度分群。
 
-## 已受理的兩筆提交
+## 兩筆提交均已完成評分
+
+| 版本 | 提交編號 | 本機折外 BA | Kaggle 公開分數 |
+|---|---|---:|---:|
+| V9 Word | 59911476 | 63.01% | 0.464 |
+| V9 Word 加 20% LoRA | 59911732 | 63.75% | **0.477** |
+
+融合版比 V9 Word 在本機提高 0.74 個百分點，在公開榜提高 1.3 個百分點。兩組差值分別來自不同的文章與 LoRA 預測方式。
 
 V9 Word 和五折 LoRA 融合版已分別於 12 月 15 日 17:04、17:12（台灣時間）正式提交。兩版的 63.01% 和 63.75% 來自本機折外驗證。隱藏測試時，融合版將五組 LoRA 機率平均後再與 V9 Word 加權。[官方 CLI 回執](../../05_generalization_analysis/results/v9_kaggle_receipts.csv)保留提交編號與查核時間。兩次一般執行分別耗時 1,539.8 秒和 1,917.7 秒，兩份 Parquet 都通過三筆範例 ID、欄位與類別檢查。這次沒有更動最終入選版本。
 

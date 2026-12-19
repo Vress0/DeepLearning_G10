@@ -8,19 +8,19 @@
 
 固定使用 80% V9 Word 加 20% Qwen2.5-7B LoRA。2,699 篇折外驗證文章的 BA 從 63.01% 升到 63.75%，改對 78 篇、改錯 58 篇。四折改善，第 4 折下降。按題目重抽的 95% 差值區間為 −0.04 至 +1.52 個百分點，還不能確定融合有穩定優勢。詳見[五折評估](NEXT_STEPS.md)與[配對結果](../results/lora_v9_01234_paired.csv)。
 
-本次五份原始 ZIP 均已核對，可中斷並刪除用於訓練的 Colab 執行階段。報告採用截圖中 V5 的 0.473 作為已確認的最高公開分數。[V9 Word 與融合版](../../06_kaggle_submission/reports/V9_KAGGLE.md)已分別正式提交，勿重複送出。以下操作留作日後重現。
+五份原始 ZIP 均已核對。[兩版 V9 的公開分數](../../06_kaggle_submission/reports/V9_KAGGLE.md)已確認。V9 Word 為 0.464，加上 20% LoRA 後為 **0.477**，是七次提交中的最高分。以下操作留作日後重現。
 
 ## 第 1 折重現方式（已完成，無須重跑）
 
 要延續原本的 BF16 實驗，請用 [C_fold1.ipynb](../../shared/team_colab/C_fold1.ipynb)，回收 `g10_v6_fold1.zip`。若只有 T4，可另做下面的量化實驗。兩者使用相同的 120 題訓練、30 題驗證，但模型精度和每次前向傳播的篇數不同。分開報告，不能合併當作同一個設定的多折結果。
 
-1. 新開私人 Colab T4 執行階段，上傳 [C_fold1_T4.ipynb](../../shared/team_colab/C_fold1_T4.ipynb)。先保留 `RUN_FULL = False`，按「全部執行」，選[官方原始 train.csv](../../../name-that-llm/train.csv)。不要修改舊版的 20 GiB 門檻。
+1. 新開私人 Colab T4 執行階段，上傳 [C_fold1_T4.ipynb](../../shared/team_colab/C_fold1_T4.ipynb)。先保留 `RUN_FULL = False`，按「全部執行」，選擇從 [Kaggle 競賽資料頁](https://www.kaggle.com/competitions/name-that-llm/data)下載的 `train.csv`。不要修改舊版的 20 GiB 門檻。
 2. 等 3 步試跑成功後，看峰值顯存、預估時間和剩餘額度。要繼續才把最後一格改為 `RUN_FULL = True`，只執行該格。中途斷線無法續跑。
 3. 下載 `g10_v6_t4_fold1.zip` 後中斷並刪除執行階段。ZIP 放在 Mac 下載項目，雙擊 [check_t4.command](../../04_lora_finetuning/scripts/check_t4.command)。程式會核對設定、權重雜湊、驗證 ID 和機率，將 80% V9 Word 加 20% QLoRA 跟同折 64.44% 基準比較，另存 `local/team_results/v9word_t4_fold1.csv`。ZIP 僅供本機驗證。
 
 ## ModernBERT 重現方式（已完成，無須重跑）
 
-1. 私人 [Colab](https://colab.research.google.com/) 上傳上面的 ipynb，選 GPU，先看帳戶用量。試跑也可能計費。選檔時用[比賽原始 train.csv](../../../name-that-llm/train.csv)，不要選 g10_texts.csv。
+1. 私人 [Colab](https://colab.research.google.com/) 上傳上面的 ipynb，選 GPU，先看帳戶用量。試跑也可能計費。選檔時用 [Kaggle 競賽資料頁](https://www.kaggle.com/competitions/name-that-llm/data)提供的 `train.csv`，不要選 g10_texts.csv。
 2. 保留最後一格 `RUN_FULL = False`，按「全部執行」。會下載指定版本的權重，使用較長的 48 篇訓練文章試跑 3 步，顯示所需時間和峰值顯存。試跑模型會釋放。若暫停，請立即中斷連線並刪除執行階段。
 3. 確認成本能接受才將最後一格改為 `RUN_FULL = True`，只重跑最後一格。程式重新載入原始模型，用 2,160 篇文章訓練兩輪，最後一次評估另外 30 題的 539 篇。若執行階段中斷，訓練無法接續。
 4. 下載 `g10_owner_modernbert_fold0.npz` 到 Mac 下載項目。若沒有自動下載，從 Colab 左側檔案區的 /content 取回。確認拿到檔案後中斷連線並刪除執行階段。此檔只供本機核對，含驗證文章 ID 和機率，請勿公開或上傳到 Kaggle。

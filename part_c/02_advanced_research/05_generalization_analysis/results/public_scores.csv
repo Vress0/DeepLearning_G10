@@ -4,3 +4,5 @@ V2,G10 External Soft V2,2,Succeeded,0.420,submission_screenshot
 V4,G10 V4 Relative Style,1,Succeeded,0.472,submission_screenshot
 V5,G10 V5 Qwen Relative,1,Succeeded,0.473,submission_screenshot
 V8,G10 V8 Dual Soft Matching,1,Succeeded,0.464,submission_screenshot
+V9 Word,G10 V9 Word,1,Succeeded,0.464,submission_screenshot
+V9 Word + LoRA,G10 V9 Word LoRA,1,Succeeded,0.477,submission_screenshot

@@ -2,7 +2,7 @@
 
 ## 現在的選擇
 
-依組長提供的五筆 Kaggle 提交截圖，V5 Version 1 的 **0.473** 最高，V4 為 0.472，V8 Version 1 為 0.464。V9 Word 和五折 LoRA 融合版已分別於 12 月 15 日 17:04、17:12（台灣時間）正式提交。兩版的 63.01% 和 63.75% 來自本機折外驗證。隱藏測試時，融合版將五組 LoRA 機率平均後再與 V9 Word 加權。詳見[Kaggle 提交紀錄](../results/v9_kaggle_receipts.csv)。以下第 1 至 3 節保留作日後研究參考。
+[七筆公開成績](../results/public_scores.csv)中，V9 Word 加 LoRA 以 **0.477** 最高，比單用 V9 Word（0.464）高 1.3 個百分點，比 V5（0.473）高 0.4 個百分點。這兩版 V9 的本機折外 BA 分別為 63.75% 與 63.01%。在 Kaggle 隱藏測試時，融合版先平均五組 LoRA 機率，再與 V9 Word 加權。詳見 [Kaggle 提交紀錄](../results/v9_kaggle_receipts.csv)。以下第 1 至 3 節保留作日後研究參考。
 
 ## 1 · V9 Word 已通過本機單折完整重跑
 
