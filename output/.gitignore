@@ -1,0 +1,4 @@
+*
+!.gitignore
+!PartCD/
+!PartCD/compare_oof.py

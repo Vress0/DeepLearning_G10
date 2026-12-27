@@ -1,0 +1,11 @@
+private/
+logs/
+__pycache__/
+*.npz
+*.npy
+*.parquet
+*.safetensors
+*.pt
+*.pkl
+*.zip
+kernel-metadata.json

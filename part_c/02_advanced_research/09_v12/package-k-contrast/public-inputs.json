@@ -1,0 +1,36 @@
+{
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "dataset_sources": [
+    "suntree0801/ntl-native-qwen3-embedding-8b-own-stage2-public",
+    "nischaydnk/ntl-27b-adapters-pub",
+    "nischaydnk/ntl-27b-nf4-shard1",
+    "nischaydnk/ntl-27b-nf4-shard2",
+    "nischaydnk/ntl-27b-nf4-shard3",
+    "nischaydnk/ntl-27b-nf4-shard4",
+    "siddhantrajhans/name-that-llm-pipeline-code"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3-embedding/Transformers/8b/1",
+    "rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p1/1",
+    "rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p2/1",
+    "rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p3/1",
+    "rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p4/1",
+    "rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p5/1",
+    "rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p6/1",
+    "rameshln/ntl-glm53-flash-int4-store/PyTorch/int4-g64-p1/1",
+    "rameshln/ntl-glm53-flash-int4-store/PyTorch/int4-g64-p2/1",
+    "rameshln/ntl-glm53-flash-int4-store/PyTorch/int4-g64-p3/1",
+    "andy2709/kimi-k3-int3-t4/PyTorch/int3-t4-p0/1",
+    "andy2709/kimi-k3-int3-t4/PyTorch/int3-t4-p1/1",
+    "andy2709/kimi-k3-int3-t4/PyTorch/int3-t4-p2/1",
+    "andy2709/kimi-k3-int3-t4/PyTorch/int3-t4-p3/1",
+    "andy2709/kimi-k3-int3-t4/PyTorch/int3-t4-p4/1",
+    "andy2709/kimi-k3-int3-t4/PyTorch/int3-t4-p5/1",
+    "andy2709/kimi-k3-int3-t4/PyTorch/int3-t4-p6/1",
+    "andy2709/kimi-k3-int3-t4/PyTorch/int3-t4-p7/2",
+    "qwen-lm/qwen-3/Transformers/4b-base/1"
+  ],
+  "omitted_private_mounts": 2
+}

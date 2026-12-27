@@ -4,7 +4,7 @@
 
 **V12 K Contrast 在 Kaggle 公開榜首次達到 0.716，V13 Flash Syntax 同分。** 本頁採用步驟較少的 V12 說明主要成果。紀錄截至 2026 年 12 月 27 日，未包含 Private Leaderboard 成績。
 
-[競賽首頁](https://www.kaggle.com/competitions/name-that-llm) · [歷次公開成績](results/public_scores.csv) · [資料與分享規則](https://www.kaggle.com/competitions/name-that-llm/rules)
+[程式與驗證](CODE.md) · [Kaggle 公開程式](https://www.kaggle.com/code/shenryan/g10-name-that-llm-checkpoint-4-source) · [競賽首頁](https://www.kaggle.com/competitions/name-that-llm) · [歷次公開成績](results/public_scores.csv) · [資料與分享規則](https://www.kaggle.com/competitions/name-that-llm/rules)
 
 ![主要版本的 Kaggle 公開成績](figures/01_Public_Scores.png)
 

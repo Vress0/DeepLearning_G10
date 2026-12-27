@@ -1,0 +1,15 @@
+{
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "dataset_sources": [
+    "dhruvtibarewal/nlm-l24-adapters-v5",
+    "suntree0801/ntl-native-qwen3-embedding-8b-own-stage2-public"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/8b-base/1",
+    "qwen-lm/qwen-3/Transformers/14b-base/1",
+    "qwen-lm/qwen-3-embedding/Transformers/8b/1"
+  ],
+  "omitted_private_mounts": 0
+}
